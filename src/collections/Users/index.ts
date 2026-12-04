@@ -1,9 +1,10 @@
 import type { CollectionConfig } from 'payload'
 
-import { authenticated } from '../../access/authenticated'
+import { authenticated } from '@/access'
 
 export const Users: CollectionConfig = {
   slug: 'users',
+  labels: { singular: 'کاربر', plural: 'کاربران' },
   access: {
     admin: authenticated,
     create: authenticated,
@@ -12,6 +13,7 @@ export const Users: CollectionConfig = {
     update: authenticated,
   },
   admin: {
+    group: 'تنظیمات',
     defaultColumns: ['name', 'email'],
     useAsTitle: 'name',
   },
@@ -20,6 +22,7 @@ export const Users: CollectionConfig = {
     {
       name: 'name',
       type: 'text',
+      label: 'نام',
     },
   ],
   timestamps: true,
