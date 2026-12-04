@@ -9,6 +9,10 @@
 **/dist/**
 **/node_modules
 **/temp
-**/docs/**
 tsconfig.json
 
+
+# Generated files
+pnpm-lock.yaml
+src/app/(payload)/admin/importMap.js
+src/migrations/*.json
