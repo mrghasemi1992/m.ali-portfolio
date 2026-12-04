@@ -1,0 +1,136 @@
+.profile {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: clamp(18px, 3vw, 40px);
+  align-items: center;
+  padding: clamp(20px, 3vw, 34px);
+  margin-bottom: clamp(22px, 2.6vw, 34px);
+}
+
+.avatar {
+  display: block;
+  width: clamp(88px, 9vw, 120px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 4px;
+  background: conic-gradient(from 210deg, #f5b301, #ee2a7b, #6228d7, #f5b301);
+}
+
+.avatar > span {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--bg);
+  background: var(--grey);
+}
+
+.avatarImage {
+  object-fit: cover;
+}
+
+.handle {
+  display: block;
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 800;
+  color: var(--ink-2);
+  direction: ltr;
+  text-align: right;
+}
+
+.numbers {
+  display: flex;
+  gap: clamp(18px, 3vw, 40px);
+  margin-top: 10px;
+}
+
+.numbers div {
+  font-size: 14.5px;
+  color: var(--soft);
+}
+
+.numbers strong {
+  display: block;
+  white-space: nowrap;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--ink-2);
+  line-height: 1.3;
+}
+
+.bio {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+.highlight {
+  text-align: center;
+  padding-inline: clamp(10px, 2vw, 28px);
+  border-inline-start: 1px solid var(--line);
+}
+
+.highlight b {
+  display: block;
+  font-size: clamp(40px, 4vw, 60px);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--ink-2);
+  letter-spacing: -0.03em;
+}
+
+.highlight em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.highlight > span {
+  display: block;
+  font-size: 14px;
+  color: var(--soft);
+  margin: 8px 0 16px;
+}
+
+.hint {
+  margin: -12px auto 16px;
+  max-width: 34em;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: var(--soft);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.hint svg {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+  margin-inline-end: 6px;
+}
+
+@media (max-width: 900px) {
+  .profile {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .handle {
+    text-align: center;
+  }
+
+  .numbers {
+    justify-content: center;
+  }
+
+  .highlight {
+    grid-column: 1 / -1;
+    border: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+  }
+}

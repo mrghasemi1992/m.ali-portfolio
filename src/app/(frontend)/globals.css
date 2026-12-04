@@ -1,0 +1,271 @@
+/*
+ * Global styles: design tokens, reset and the few shared primitives (.wrap, .btn, .pill, .round,
+ * .card, .acc). Everything component-specific lives in that component's `styles.module.css`.
+ * Ported from design v5 (dark only, RTL).
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* colour */
+  --bg: #0b0f16;
+  --ink: #e6e9ee;
+  --ink-2: #f2f4f8;
+  --soft: #8c95a3;
+  --mute: #646d7b;
+  --text: #a9b1bd;
+  --text-2: #c4cbd5;
+  --accent: #7d97ff;
+  --accent-deep: #93a8ff;
+  --blue: #3a5bdc;
+  --blue-2: #5676ee;
+  --grey: #161c27;
+  --line: rgba(255, 255, 255, 0.08);
+  --glass: rgba(24, 30, 41, 0.72);
+  --glass-hi: #1f2734;
+  --surface: #121822;
+  --chip: rgba(10, 14, 21, 0.78);
+
+  /* elevation */
+  --sh-1: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 6px 18px rgba(0, 0, 0, 0.28);
+  --sh-2: 0 1px 1px rgba(0, 0, 0, 0.25), 0 22px 44px -30px rgba(0, 0, 0, 0.85);
+  --sh-3: 0 1px 2px rgba(0, 0, 0, 0.3), 0 30px 60px -28px rgba(0, 0, 0, 0.8);
+
+  /* shape */
+  --r: 26px;
+  --r-img: 20px;
+
+  /* motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* layout */
+  --m: clamp(16px, 3vw, 40px);
+  --max: 1280px;
+  --nav-h: 70px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-dana), Tahoma, sans-serif;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.85;
+  font-weight: 400;
+  overflow-x: clip;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(75% 1200px at 50% 0%, rgba(58, 91, 220, 0.16), transparent 70%),
+    radial-gradient(60% 900px at 0% 1800px, rgba(58, 91, 220, 0.1), transparent 70%),
+    radial-gradient(60% 900px at 100% 3600px, rgba(86, 118, 238, 0.09), transparent 70%),
+    radial-gradient(60% 900px at 10% 5600px, rgba(58, 91, 220, 0.1), transparent 70%),
+    radial-gradient(60% 900px at 90% 7600px, rgba(58, 91, 220, 0.08), transparent 70%);
+  background-repeat: no-repeat;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue-2);
+  outline-offset: 3px;
+}
+
+/* Locks page scroll while a modal (lightbox, player, drawer) is open. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------------- primitives */
+
+.wrap {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--m);
+}
+
+.acc {
+  color: var(--accent);
+}
+
+.card {
+  background: var(--glass);
+  border-radius: var(--r);
+  box-shadow:
+    var(--sh-1),
+    0 0 0 1px var(--line);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 52px;
+  padding-inline: 24px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 16px;
+  white-space: nowrap;
+  transition:
+    transform 160ms var(--ease),
+    box-shadow 240ms ease,
+    background-color 200ms ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.btn--primary {
+  color: #fff;
+  background: linear-gradient(180deg, var(--blue-2), var(--blue));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 10px 24px -10px rgba(35, 64, 168, 0.7);
+}
+
+.btn--glass {
+  background: var(--glass);
+  box-shadow:
+    var(--sh-1),
+    0 0 0 1px var(--line);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover {
+    background: linear-gradient(180deg, #6684f5, #4767e4);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      0 16px 32px -12px rgba(58, 91, 220, 0.85);
+  }
+
+  .btn--glass:hover {
+    background: var(--glass-hi);
+  }
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding-inline: 14px;
+  border-radius: 999px;
+  background: var(--glass);
+  box-shadow:
+    var(--sh-1),
+    0 0 0 1px var(--line);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.round {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--glass);
+  box-shadow:
+    var(--sh-1),
+    0 0 0 1px var(--line);
+  transition:
+    transform 160ms var(--ease),
+    background-color 200ms ease,
+    opacity 200ms ease;
+}
+
+.round:active {
+  transform: scale(0.94);
+}
+
+.round:disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.round svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (hover: hover) {
+  .round:hover {
+    background: var(--glass-hi);
+  }
+}
+
+/* ------------------------------------------------------------------- reveal */
+/* Children of [data-reveal] fade up when the element scrolls into view (see RevealObserver). */
+
+[data-reveal] > * {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.9s var(--ease);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+[data-reveal].is-visible > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* ----------------------------------------------------------- reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-reveal] > * {
+    opacity: 1;
+    transform: none;
+  }
+}
