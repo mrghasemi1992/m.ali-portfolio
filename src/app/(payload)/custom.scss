@@ -1,0 +1,17 @@
+// Admin panel overrides. Payload's own styles live in `@layer payload-default`; anything in
+// `@layer payload` wins over them without raising specificity.
+
+// Same variable font file the site uses, so the admin matches the frontend.
+@font-face {
+  font-family: 'Dana';
+  src: url('../(frontend)/fonts/dana-variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer payload {
+  :root {
+    --font-body: 'Dana', Tahoma, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+}

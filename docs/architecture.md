@@ -12,7 +12,7 @@ managed in Payload CMS. Payload runs inside the same Next.js app, so there is on
 | Database  | Postgres via `@payloadcms/db-vercel-postgres` (plain `pg` for local URLs)     |
 | Uploads   | `@payloadcms/storage-vercel-blob`; falls back to `public/media` with no token |
 | Styling   | Global tokens/primitives in `globals.css` + one CSS Module per component      |
-| Font      | Dana (variable), loaded with `next/font/local`                                |
+| Font      | Dana (variable): `next/font/local` on the site, `@font-face` in the admin     |
 | Tests     | Vitest (unit, `tests/int`), Playwright (e2e, `tests/e2e`)                     |
 
 Next 16 differs from older versions. Before touching Next APIs, read the matching guide in
@@ -112,8 +112,9 @@ Editor  ──> /admin ──> Payload ──> afterChange/afterDelete hooks ─
 
 ## Admin
 
-- The admin UI is Persian (`i18n.fallbackLanguage: 'fa'`); every collection, field and option
-  has a Persian label.
+- The admin UI is Persian and right-to-left: `fa` is the only entry in `i18n.supportedLanguages`,
+  so the browser's language never switches it to English. Every collection, field and option has
+  a Persian label.
 - `admin.components.beforeDashboard` adds a welcome panel and the "load sample content" button.
 - All public collections use `publicContentAccess`: anyone can read, only logged-in users can
   write. Users can only be read and managed by logged-in users.

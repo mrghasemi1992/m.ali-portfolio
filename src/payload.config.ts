@@ -1,7 +1,6 @@
 import { vercelPostgresAdapter } from '@payloadcms/db-vercel-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
-import { en } from '@payloadcms/translations/languages/en'
 import { fa } from '@payloadcms/translations/languages/fa'
 import path from 'path'
 import { buildConfig, type PayloadRequest } from 'payload'
@@ -31,9 +30,11 @@ export default buildConfig({
       beforeDashboard: ['@/components/admin/BeforeDashboard'],
     },
   },
+  // Persian is the only admin language, so the panel is Persian and right-to-left whatever the
+  // browser's language is.
   i18n: {
     fallbackLanguage: 'fa',
-    supportedLanguages: { fa, en },
+    supportedLanguages: { fa },
   },
   // Collections, in the order they appear in the admin sidebar groups.
   collections: [Partners, Reels, Videos, Graphics, Photos, PhotoCategories, Media, Users],
