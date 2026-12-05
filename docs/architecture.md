@@ -112,8 +112,9 @@ Editor  ──> /admin ──> Payload ──> afterChange/afterDelete hooks ─
 
 ## Admin
 
-- The admin UI is Persian (`i18n.fallbackLanguage: 'fa'`); every collection, field and option
-  has a Persian label.
+- The admin UI is Persian and right-to-left: `fa` is the only entry in `i18n.supportedLanguages`,
+  so the browser's language never switches it to English. Every collection, field and option has
+  a Persian label.
 - `admin.components.beforeDashboard` adds a welcome panel and the "load sample content" button.
 - All public collections use `publicContentAccess`: anyone can read, only logged-in users can
   write. Users can only be read and managed by logged-in users.
