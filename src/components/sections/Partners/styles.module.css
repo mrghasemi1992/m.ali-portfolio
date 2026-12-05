@@ -1,0 +1,84 @@
+.strip {
+  padding: clamp(64px, 8vw, 110px) 0 0;
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.strong {
+  font-weight: 800;
+}
+
+.marquee {
+  margin-top: 28px;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: marquee 36s linear infinite;
+  padding-block: 10px;
+}
+
+.marquee:hover .track {
+  animation-play-state: paused;
+}
+
+/* RTL: content flows to the left, so the loop moves right by one copy (= 50%). */
+@keyframes marquee {
+  to {
+    transform: translateX(50%);
+  }
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: clamp(40px, 6vw, 90px);
+  padding-inline-end: clamp(40px, 6vw, 90px);
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+.name {
+  font-size: clamp(24px, 2.6vw, 38px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #cfd5de;
+  white-space: nowrap;
+  opacity: 0.82;
+}
+
+.item:nth-child(3n + 2) .name {
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+.item:nth-child(3n) .name {
+  font-weight: 700;
+  font-style: italic;
+}
+
+.logo {
+  height: clamp(28px, 3vw, 44px);
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  opacity: 0.82;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

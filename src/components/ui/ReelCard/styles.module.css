@@ -1,0 +1,165 @@
+.reel {
+  display: block;
+  text-align: start;
+  border-radius: var(--r);
+}
+
+.frame {
+  position: relative;
+  display: block;
+  width: clamp(200px, 19vw, 248px);
+  aspect-ratio: 9 / 16;
+  border-radius: var(--r);
+  overflow: hidden;
+  background: var(--grey);
+  box-shadow: var(--sh-2);
+  isolation: isolate;
+  transition:
+    transform 320ms var(--ease),
+    box-shadow 320ms ease;
+}
+
+.frame[data-layout='grid'] {
+  width: auto;
+}
+
+.frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.18) 0%,
+    transparent 28%,
+    transparent 52%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
+}
+
+.cover {
+  object-fit: cover;
+  transition: transform 1s var(--ease);
+}
+
+.views,
+.badge {
+  position: absolute;
+  top: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding-inline: 12px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 800;
+}
+
+.views {
+  right: 12px;
+  font-size: 14px;
+  background: var(--chip);
+  backdrop-filter: blur(6px);
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.3),
+    0 0 0 1px var(--line);
+}
+
+.badge {
+  left: 12px;
+  font-size: 12.5px;
+  background: var(--blue);
+}
+
+.hover {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  height: 44px;
+  padding-inline: 18px;
+  translate: -50% -50%;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #fff;
+  background: rgba(12, 16, 23, 0.88);
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  transform: scale(0.85);
+  opacity: 0;
+  transition:
+    opacity 260ms ease,
+    transform 400ms var(--ease);
+}
+
+.hover svg {
+  width: 17px;
+  height: 17px;
+}
+
+.info {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  padding: 16px;
+  color: #fff;
+}
+
+.info b {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+/* Brand sits with the title at the foot of the card so it never meets the view count. */
+.brand {
+  max-width: 100%;
+  margin-bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border-radius: 999px;
+  background: rgba(23, 39, 51, 0.72);
+  backdrop-filter: blur(6px);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.reel:active .frame {
+  transform: scale(0.98);
+}
+
+.reel:focus-visible .hover {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .reel:hover .frame {
+    transform: translateY(-6px);
+    box-shadow: var(--sh-3);
+  }
+
+  .reel:hover .cover {
+    transform: scale(1.07);
+  }
+
+  .reel:hover .hover {
+    opacity: 1;
+    transform: none;
+  }
+}

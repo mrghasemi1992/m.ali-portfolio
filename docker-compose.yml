@@ -1,13 +1,16 @@
-version: '3'
-
+# Local Postgres for development: `docker compose up -d`, then use
+# POSTGRES_URL=postgresql://postgres@127.0.0.1:54320/mali_portfolio
 services:
   postgres:
-    image: postgres
+    image: postgres:17
     ports:
       - '54320:5432'
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_DB: your-database-name # THIS MUST MATCH YOUR DB NAME IN .env
+      POSTGRES_DB: mali_portfolio
       POSTGRES_HOST_AUTH_METHOD: trust
-    env_file:
-      - .env
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

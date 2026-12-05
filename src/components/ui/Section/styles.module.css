@@ -1,0 +1,4 @@
+.section {
+  padding-top: clamp(90px, 10vw, 150px);
+  scroll-margin-top: var(--nav-h);
+}

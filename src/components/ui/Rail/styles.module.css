@@ -1,0 +1,34 @@
+.rail {
+  position: relative;
+}
+
+.track {
+  display: flex;
+  gap: clamp(14px, 1.6vw, 22px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 6px var(--m) 30px;
+  scroll-padding-inline: var(--m);
+  margin-inline: calc(-1 * var(--m));
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.track > * {
+  scroll-snap-align: start;
+  flex: none;
+}
+
+.track:focus-visible {
+  outline-offset: -2px;
+}
+
+.nav {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 4px;
+}

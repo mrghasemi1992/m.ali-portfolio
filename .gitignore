@@ -20,3 +20,10 @@ node_modules/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Local editor / agent settings
+.claude/launch.json
+.claude/settings.local.json
+
+# TypeScript incremental build info
+*.tsbuildinfo

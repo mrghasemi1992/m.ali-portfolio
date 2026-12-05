@@ -1,0 +1,6 @@
+# Packages allowed to run install scripts (pnpm >= 11 reads this instead of package.json "pnpm").
+allowBuilds:
+  bufferutil: false
+  esbuild: true
+  sharp: true
+  unrs-resolver: true

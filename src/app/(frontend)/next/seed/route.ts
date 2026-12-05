@@ -1,31 +1,27 @@
-import { createLocalReq, getPayload } from 'payload'
-import { seed } from '@/endpoints/seed'
 import config from '@payload-config'
 import { headers } from 'next/headers'
+import { createLocalReq, getPayload } from 'payload'
 
-export const maxDuration = 60 // This function can run for a maximum of 60 seconds
+import { seed } from '@/endpoints/seed'
 
+// Downloading ~70 sample images can take a while on a slow connection.
+export const maxDuration = 300
+
+/** Replaces all content with the v5 sample content. Only logged-in admins may call it. */
 export async function POST(): Promise<Response> {
   const payload = await getPayload({ config })
-  const requestHeaders = await headers()
-
-  // Authenticate by passing request headers
-  const { user } = await payload.auth({ headers: requestHeaders })
+  const { user } = await payload.auth({ headers: await headers() })
 
   if (!user) {
     return new Response('Action forbidden.', { status: 403 })
   }
 
   try {
-    // Create a Payload request object to pass to the Local API for transactions
-    // At this point you should pass in a user, locale, and any other context you need for the Local API
-    const payloadReq = await createLocalReq({ user }, payload)
-
-    await seed({ payload, req: payloadReq })
-
+    const req = await createLocalReq({ user }, payload)
+    await seed({ payload, req })
     return Response.json({ success: true })
-  } catch (e) {
-    payload.logger.error({ err: e, message: 'Error seeding data' })
+  } catch (error) {
+    payload.logger.error({ err: error, msg: 'Error seeding data' })
     return new Response('Error seeding data.', { status: 500 })
   }
 }
