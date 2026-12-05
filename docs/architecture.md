@@ -12,7 +12,7 @@ managed in Payload CMS. Payload runs inside the same Next.js app, so there is on
 | Database  | Postgres via `@payloadcms/db-vercel-postgres` (plain `pg` for local URLs)     |
 | Uploads   | `@payloadcms/storage-vercel-blob`; falls back to `public/media` with no token |
 | Styling   | Global tokens/primitives in `globals.css` + one CSS Module per component      |
-| Font      | Dana (variable), loaded with `next/font/local`                                |
+| Font      | Dana (variable): `next/font/local` on the site, `@font-face` in the admin     |
 | Tests     | Vitest (unit, `tests/int`), Playwright (e2e, `tests/e2e`)                     |
 
 Next 16 differs from older versions. Before touching Next APIs, read the matching guide in
