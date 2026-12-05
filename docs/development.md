@@ -1,6 +1,6 @@
 # Development recipes
 
-See the [README](../README.md#شروع-سریع-توسعه‌ی-لوکال) for first-time setup.
+See the [README](../README.md#quick-start-local-development) for first-time setup.
 
 ## Daily loop
 
