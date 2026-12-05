@@ -1,31 +1,24 @@
-# پورتفولیو محمدعلی قاسمی
+# Mohammad Ali Ghasemi: portfolio
 
-وب‌سایت تک‌صفحه‌ای پورتفولیو (طراحی **v5**، تیره، راست‌به‌چپ) که تمام محتوایش از پنل مدیریت **Payload CMS** قابل ویرایش است.
+A single-page portfolio site (design **v5**: dark, RTL, Persian) whose content is all editable in
+the **Payload CMS** admin panel.
 
-- **فرانت‌اند:** Next.js 16 (App Router) + React 19، فونت دانا، CSS Modules
-- **CMS و API:** Payload 3 داخل همان اپ Next (`/admin`)
-- **دیتابیس:** Postgres (لوکال: Docker، پروداکشن: Neon روی Vercel)
-- **فایل‌ها:** Vercel Blob (لوکال: پوشه‌ی `public/media`)
+- **Frontend:** Next.js 16 (App Router) + React 19, Dana font, CSS Modules
+- **CMS and API:** Payload 3 inside the same Next app (`/admin`)
+- **Database:** Postgres (local: Docker; production: Neon on Vercel)
+- **Files:** Vercel Blob (local: the `public/media` folder)
 
-## بخش‌های سایت
+Every reel and video has a **click action**: it either opens a link in a new tab (an Instagram
+post, for example) or plays the video in the **in-site player** (a video file on Vercel Blob or a
+YouTube link).
 
-| بخش                     | از کجا ویرایش می‌شود                                                    |
-| ----------------------- | ----------------------------------------------------------------------- |
-| هیرو (معرفی و عکس)      | صفحه‌ی اصلی ← تب «هیرو»                                                 |
-| همکاری‌ها و بازنشر آثار | تب «همکاری‌ها» + مجموعه‌ی «همکاری‌ها و بازنشر» (لوگوها)                 |
-| فعالیت‌ها و سوابق       | صفحه‌ی اصلی ← تب «فعالیت‌ها»                                            |
-| اینستاگرام و ریلزهای من | تب «اینستاگرام» + مجموعه‌ی «ریلزها» (محل نمایش: پیج من)                 |
-| ریلز برای برندها        | تب «ریلز برندها» + مجموعه‌ی «ریلزها» (محل نمایش: برای برندها)           |
-| تیزرها و ویدیوها        | تب «ویدیوها» + مجموعه‌ی «تیزرها و ویدیوها»                              |
-| طراحی گرافیک            | تب «گرافیک» + مجموعه‌ی «کارهای گرافیکی»                                 |
-| عکاسی خبری              | تب «عکاسی خبری» + مجموعه‌های «عکس‌های خبری» و «موضوع‌های عکس»           |
-| فوتر، سئو و هویت        | «تنظیمات سایت» ← تب‌های «هویت»، «راه‌های ارتباطی»، «سئو و اشتراک‌گذاری» |
+Which part of the admin edits each section of the page is listed in the
+[editor guide](docs/editor-guide.md) (Persian) and, field by field, in the
+[content model](docs/content-model.md).
 
-هر ریلز/ویدیو یک **«عملکرد کلیک»** دارد: یا لینکی در تب جدید باز می‌کند (مثلاً اینستاگرام)، یا ویدیو را در **پلیر داخل سایت** پخش می‌کند (فایل ویدیو روی Vercel Blob یا لینک یوتیوب).
+## Quick start (local development)
 
-## شروع سریع (توسعه‌ی لوکال)
-
-پیش‌نیازها: Node 24 (یا 22.23.5+)، pnpm 12، Docker (یا هر Postgres دیگری).
+Prerequisites: Node 24 (or 22.23.5+), pnpm 12, Docker (or any other Postgres).
 
 ```bash
 cp .env.example .env
@@ -47,33 +40,38 @@ pnpm migrate
 pnpm dev
 ```
 
-سپس `http://localhost:3000/admin` را باز کنید، اولین کاربر مدیر را بسازید و از داشبورد دکمه‌ی **«ساخت محتوای نمونه»** را بزنید (یا `pnpm seed`). سایت روی `http://localhost:3000` است.
+Then open `http://localhost:3000/admin`, create the first admin user and press the
+**«ساخت محتوای نمونه»** (create sample content) button on the dashboard, or run `pnpm seed`. The
+site is at `http://localhost:3000`.
 
-> در `.env` مقدار `PAYLOAD_SECRET` را یک رشته‌ی تصادفی طولانی بگذارید. `BLOB_READ_WRITE_TOKEN` را لوکال خالی بگذارید تا آپلودها در `public/media` ذخیره شوند.
+> In `.env`, set `PAYLOAD_SECRET` to a long random string. Leave `BLOB_READ_WRITE_TOKEN` empty
+> locally so uploads are stored in `public/media`.
 
-## دستورهای پرکاربرد
+## Common commands
 
-| دستور                          | کار                                                      |
-| ------------------------------ | -------------------------------------------------------- |
-| `pnpm dev`                     | سرور توسعه                                               |
-| `pnpm build` / `pnpm start`    | بیلد و اجرای پروداکشن                                    |
-| `pnpm lint` / `pnpm typecheck` | بررسی کد                                                 |
-| `pnpm format`                  | فرمت با Prettier                                         |
-| `pnpm test:int`                | تست‌های واحد (Vitest)                                    |
-| `pnpm test:e2e`                | تست‌های مرورگر (Playwright)                              |
-| `pnpm seed`                    | جایگزینی همه‌ی محتوا با محتوای نمونه‌ی v5                |
-| `pnpm generate:types`          | ساخت دوباره‌ی `src/payload-types.ts` بعد از تغییر اسکیما |
-| `pnpm migrate:create <name>`   | ساخت migration بعد از تغییر اسکیما                       |
-| `pnpm migrate`                 | اجرای migrationها                                        |
+| Command                        | What it does                                            |
+| ------------------------------ | ------------------------------------------------------- |
+| `pnpm dev`                     | Development server                                      |
+| `pnpm build` / `pnpm start`    | Production build and start                              |
+| `pnpm lint` / `pnpm typecheck` | Code checks                                             |
+| `pnpm format`                  | Format with Prettier                                    |
+| `pnpm test:int`                | Unit tests (Vitest)                                     |
+| `pnpm test:e2e`                | Browser tests (Playwright)                              |
+| `pnpm seed`                    | Replace all content with the v5 sample content          |
+| `pnpm generate:types`          | Regenerate `src/payload-types.ts` after a schema change |
+| `pnpm migrate:create <name>`   | Create a migration after a schema change                |
+| `pnpm migrate`                 | Run migrations                                          |
 
-## مستندات
+## Documentation
 
-- [راهنمای ویرایش محتوا (برای ادمین سایت)](docs/editor-guide.md)
-- [Architecture](docs/architecture.md): ساختار پروژه، جریان داده، کش و revalidation
-- [Content model](docs/content-model.md): مجموعه‌ها، globalها و عملکرد کلیک
-- [Conventions](docs/conventions.md): قراردادهای کدنویسی، استایل و git
-- [Development recipes](docs/development.md): افزودن بخش/مجموعه، migration، seed، تست
-- [Deployment](docs/deployment.md): استقرار روی Vercel (Neon + Blob)
-- [AGENTS.md](AGENTS.md): قوانین فشرده برای AI agentها
+- [Editor guide](docs/editor-guide.md) (Persian, for the site's content editor)
+- [Architecture](docs/architecture.md): project structure, data flow, caching and revalidation
+- [Content model](docs/content-model.md): collections, globals and click actions
+- [Conventions](docs/conventions.md): coding, styling and git conventions
+- [Development recipes](docs/development.md): adding sections and collections, migrations, seed,
+  tests
+- [Deployment](docs/deployment.md): deploying to Vercel (Neon + Blob)
+- [AGENTS.md](AGENTS.md): condensed rules for AI agents
 
-مستندات فنی به انگلیسی نوشته شده‌اند تا برای همه‌ی توسعه‌دهنده‌ها و agentها قابل استفاده باشند؛ راهنمای ادمین فارسی است.
+The README and technical docs are in English. The editor guide is in Persian, like the admin panel
+it describes.
