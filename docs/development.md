@@ -94,6 +94,15 @@ upload.
 - Review the generated SQL before committing; renames show up as drop and add.
 - To test from scratch, point `POSTGRES_URL` at an empty database and run `pnpm migrate`. The
   schema should come up with no prompts.
+- Never edit or delete a migration that has already run in production; add a new one instead.
+  This is why the history starts with two migrations:
+  - `20261124_171550_initial` is the Payload website template's schema, applied in production
+    before the portfolio existed.
+  - `20261204_201057_v5_portfolio` drops that schema (keeping `payload_migrations`) and creates
+    the portfolio schema.
+
+  Both paths end in the same schema: an empty database runs both migrations, and the
+  production database runs only the second.
 
 ## Seed and sample content
 
