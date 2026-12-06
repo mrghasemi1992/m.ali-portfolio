@@ -80,7 +80,6 @@
   z-index: 2;
   height: 44px;
   padding-inline: 18px;
-  translate: -50% -50%;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
@@ -94,7 +93,9 @@
   box-shadow:
     0 10px 26px rgba(0, 0, 0, 0.4),
     0 0 0 1px rgba(255, 255, 255, 0.1);
-  transform: scale(0.85);
+  /* The centring offset stays in `transform`: Lightning CSS drops a `translate`
+     declared in the same rule as `transform`. */
+  transform: translate(-50%, -50%) scale(0.85);
   opacity: 0;
   transition:
     opacity 260ms ease,
@@ -145,7 +146,7 @@
 
 .reel:focus-visible .hover {
   opacity: 1;
-  transform: none;
+  transform: translate(-50%, -50%);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -160,6 +161,6 @@
 
   .reel:hover .hover {
     opacity: 1;
-    transform: none;
+    transform: translate(-50%, -50%);
   }
 }
