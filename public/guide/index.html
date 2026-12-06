@@ -1,0 +1,2680 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="dark light" />
+    <title>راهنمای پنل مدیریت سایت</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!--
+      Editor onboarding guide: a self-contained static page, served at /guide/index.html and
+      linked from the admin dashboard. Keep it in step with the admin labels whenever the schema changes.
+      Print or "Save as PDF" from the browser gives the light print layout below.
+    -->
+    <style>
+      @font-face {
+        font-family: 'Dana';
+        src: url('./dana-variable.woff2') format('woff2');
+        font-weight: 100 900;
+        font-display: swap;
+      }
+
+      :root {
+        color-scheme: dark;
+        --bg: #0b0f16;
+        --ink: #e6e9ee;
+        --ink-2: #f2f4f8;
+        --soft: #8c95a3;
+        --text: #a9b1bd;
+        --text-2: #c4cbd5;
+        --accent: #7d97ff;
+        --blue: #3a5bdc;
+        --blue-2: #5676ee;
+        --line: rgba(255, 255, 255, 0.08);
+        --line-2: rgba(255, 255, 255, 0.14);
+        --surface: #121822;
+        --surface-2: #171e2a;
+        --glass-hi: #1f2734;
+        --chip: rgba(125, 151, 255, 0.12);
+        --ok: #4fd1a1;
+        --warn: #f5b84b;
+        --danger: #ff6b7a;
+        --r: 22px;
+        --r-sm: 12px;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 24px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          transition: none !important;
+        }
+      }
+
+      body {
+        font-family: 'Dana', Tahoma, sans-serif;
+        font-size: 16.5px;
+        line-height: 2;
+        color: var(--text-2);
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(70% 900px at 50% 0%, rgba(58, 91, 220, 0.18), transparent 70%),
+          radial-gradient(50% 800px at 100% 2400px, rgba(86, 118, 238, 0.08), transparent 70%),
+          radial-gradient(50% 800px at 0% 5200px, rgba(58, 91, 220, 0.08), transparent 70%);
+        background-repeat: no-repeat;
+        -webkit-font-smoothing: antialiased;
+        font-feature-settings: 'ss01';
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      @media (hover: hover) {
+        a:hover {
+          text-decoration: underline;
+          text-underline-offset: 4px;
+        }
+      }
+
+      strong {
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      code,
+      .ltr {
+        direction: ltr;
+        unicode-bidi: isolate;
+        display: inline-block;
+      }
+
+      code.fa {
+        direction: rtl;
+        font-family: inherit;
+        font-size: 0.95em;
+      }
+
+      code {
+        font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+        font-size: 0.86em;
+        padding: 0 0.45em;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.07);
+        color: var(--ink);
+        line-height: 1.7;
+      }
+
+      /* ---------- layout ---------- */
+
+      .layout {
+        display: grid;
+        grid-template-columns: 270px minmax(0, 1fr);
+        gap: 48px;
+        max-width: 1220px;
+        margin-inline: auto;
+        padding: 0 clamp(16px, 3vw, 40px) 96px;
+      }
+
+      .toc {
+        position: sticky;
+        top: 24px;
+        align-self: start;
+        max-height: calc(100vh - 48px);
+        overflow-y: auto;
+        padding: 22px 18px;
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        background: rgba(18, 24, 34, 0.7);
+        backdrop-filter: blur(12px);
+        margin-top: 40px;
+      }
+
+      .toc h2 {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--soft);
+        margin-bottom: 8px;
+        padding-inline: 10px;
+      }
+
+      .toc ol {
+        list-style: none;
+        counter-reset: toc;
+      }
+
+      .toc li {
+        counter-increment: toc;
+      }
+
+      .toc a {
+        display: flex;
+        gap: 10px;
+        align-items: baseline;
+        padding: 5px 10px;
+        border-radius: 10px;
+        font-size: 14.5px;
+        line-height: 1.7;
+        color: var(--text);
+        transition:
+          background-color 0.2s var(--ease),
+          color 0.2s var(--ease);
+      }
+
+      .toc a::before {
+        content: counter(toc, persian);
+        font-size: 12px;
+        color: var(--soft);
+        min-width: 1.2em;
+      }
+
+      @media (hover: hover) {
+        .toc a:hover {
+          background: rgba(255, 255, 255, 0.05);
+          color: var(--ink);
+          text-decoration: none;
+        }
+      }
+
+      .toc a.is-active {
+        background: var(--chip);
+        color: var(--ink);
+      }
+
+      main {
+        min-width: 0;
+      }
+
+      /* ---------- cover ---------- */
+
+      .cover {
+        padding: 72px 0 40px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 14px;
+        border: 1px solid var(--line-2);
+        border-radius: 999px;
+        font-size: 13.5px;
+        color: var(--text-2);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .pill::before {
+        content: '';
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 12px var(--accent);
+      }
+
+      .cover h1 {
+        margin-top: 18px;
+        font-size: clamp(34px, 5vw, 56px);
+        line-height: 1.35;
+        font-weight: 800;
+        color: var(--ink-2);
+        letter-spacing: -0.01em;
+      }
+
+      .acc {
+        color: var(--accent);
+      }
+
+      .cover .lead {
+        margin-top: 14px;
+        max-width: 640px;
+        font-size: 18px;
+        color: var(--text);
+      }
+
+      .cover-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        border: 1px solid var(--line-2);
+        font: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.04);
+        cursor: pointer;
+        transition:
+          background-color 0.2s var(--ease),
+          transform 0.2s var(--ease);
+      }
+
+      .btn--primary {
+        border-color: transparent;
+        background: linear-gradient(180deg, var(--blue-2), var(--blue));
+        color: #fff;
+        box-shadow: 0 10px 30px -12px rgba(58, 91, 220, 0.8);
+      }
+
+      @media (hover: hover) {
+        .btn:hover {
+          text-decoration: none;
+          background-color: rgba(255, 255, 255, 0.08);
+        }
+        .btn--primary:hover {
+          background: linear-gradient(180deg, #6582f5, var(--blue-2));
+        }
+      }
+
+      .btn:active {
+        transform: scale(0.97);
+      }
+
+      .meta {
+        margin-top: 22px;
+        font-size: 13.5px;
+        color: var(--soft);
+      }
+
+      /* ---------- sections ---------- */
+
+      section.chapter {
+        padding-top: 56px;
+      }
+
+      .chapter-head {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+
+      .chapter-num {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--accent);
+        background: var(--chip);
+        border: 1px solid rgba(125, 151, 255, 0.25);
+      }
+
+      h2 {
+        font-size: clamp(24px, 3vw, 31px);
+        line-height: 1.5;
+        font-weight: 800;
+        color: var(--ink-2);
+      }
+
+      h3 {
+        margin: 34px 0 10px;
+        font-size: 20px;
+        line-height: 1.6;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      h4 {
+        margin: 18px 0 6px;
+        font-size: 16.5px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      p + p {
+        margin-top: 10px;
+      }
+
+      .intro {
+        font-size: 17.5px;
+        color: var(--text);
+        max-width: 760px;
+      }
+
+      ul.dots {
+        list-style: none;
+        margin-top: 8px;
+      }
+
+      ul.dots li {
+        position: relative;
+        padding-inline-start: 22px;
+      }
+
+      ul.dots li + li {
+        margin-top: 6px;
+      }
+
+      ul.dots li::before {
+        content: '';
+        position: absolute;
+        inset-inline-start: 4px;
+        top: 0.85em;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+        opacity: 0.8;
+      }
+
+      /* ---------- cards ---------- */
+
+      .card {
+        margin-top: 18px;
+        padding: 24px 26px;
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        background: linear-gradient(180deg, rgba(31, 39, 52, 0.55), rgba(18, 24, 34, 0.55));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      }
+
+      .card > h3:first-child,
+      .card > h4:first-child {
+        margin-top: 0;
+      }
+
+      .grid {
+        display: grid;
+        gap: 16px;
+        margin-top: 18px;
+      }
+
+      .grid--2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid--3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .grid > .card {
+        margin-top: 0;
+      }
+
+      .golden .icon {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 24px;
+        line-height: 1;
+      }
+
+      .golden h4 {
+        margin-top: 0;
+      }
+
+      /* ---------- callouts ---------- */
+
+      .note {
+        display: flex;
+        gap: 14px;
+        margin-top: 18px;
+        padding: 16px 20px;
+        border-radius: var(--r-sm);
+        border: 1px solid;
+        border-inline-start-width: 4px;
+        font-size: 15.5px;
+      }
+
+      .note .ic {
+        flex: none;
+        font-size: 19px;
+        line-height: 1.9;
+      }
+
+      .note--tip {
+        border-color: rgba(125, 151, 255, 0.3);
+        background: rgba(125, 151, 255, 0.08);
+      }
+
+      .note--ok {
+        border-color: rgba(79, 209, 161, 0.3);
+        background: rgba(79, 209, 161, 0.07);
+      }
+
+      .note--warn {
+        border-color: rgba(245, 184, 75, 0.35);
+        background: rgba(245, 184, 75, 0.07);
+      }
+
+      .note--danger {
+        border-color: rgba(255, 107, 122, 0.4);
+        background: rgba(255, 107, 122, 0.08);
+      }
+
+      .note .t {
+        display: block;
+      }
+
+      /* ---------- admin UI chips ---------- */
+
+      .path {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px;
+        vertical-align: middle;
+        line-height: 1.6;
+      }
+
+      .path span {
+        padding: 1px 10px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid var(--line);
+        white-space: nowrap;
+      }
+
+      .path span + span {
+        position: relative;
+        margin-inline-start: 14px;
+      }
+
+      .path span + span::before {
+        content: '‹';
+        position: absolute;
+        inset-inline-start: -14px;
+        width: 14px;
+        text-align: center;
+        color: var(--soft);
+        font-weight: 400;
+      }
+
+      .ui {
+        display: inline-block;
+        padding: 0 12px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.85;
+        color: #fff;
+        background: #2f3542;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        white-space: nowrap;
+        vertical-align: middle;
+      }
+
+      .ui--primary {
+        background: #e6e9ee;
+        color: #0b0f16;
+        border-color: transparent;
+      }
+
+      .ui--danger {
+        background: rgba(255, 107, 122, 0.18);
+        color: #ffb3bb;
+        border-color: rgba(255, 107, 122, 0.4);
+      }
+
+      .field {
+        display: inline-block;
+        padding: 0 8px;
+        border-bottom: 1.5px dashed rgba(125, 151, 255, 0.55);
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      /* ---------- steps ---------- */
+
+      ol.steps {
+        list-style: none;
+        counter-reset: step;
+        margin-top: 14px;
+      }
+
+      ol.steps > li {
+        counter-increment: step;
+        position: relative;
+        padding-inline-start: 50px;
+        padding-bottom: 18px;
+      }
+
+      ol.steps > li:last-child {
+        padding-bottom: 0;
+      }
+
+      ol.steps > li::before {
+        content: counter(step, persian);
+        position: absolute;
+        inset-inline-start: 0;
+        top: 2px;
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        font-size: 15px;
+        font-weight: 800;
+        color: #fff;
+        background: linear-gradient(180deg, var(--blue-2), var(--blue));
+        box-shadow: 0 6px 16px -6px rgba(58, 91, 220, 0.9);
+      }
+
+      ol.steps > li:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        inset-inline-start: 15px;
+        top: 38px;
+        bottom: 4px;
+        width: 2px;
+        background: linear-gradient(var(--line-2), transparent);
+      }
+
+      /* ---------- tables ---------- */
+
+      .table-wrap {
+        margin-top: 18px;
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: var(--r-sm);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+        line-height: 1.8;
+      }
+
+      th,
+      td {
+        padding: 12px 16px;
+        text-align: start;
+        vertical-align: top;
+        border-bottom: 1px solid var(--line);
+      }
+
+      th {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--soft);
+        background: rgba(255, 255, 255, 0.03);
+        white-space: nowrap;
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      td:first-child {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .count {
+        display: inline-block;
+        padding: 0 10px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .count--one {
+        background: rgba(255, 255, 255, 0.07);
+        color: var(--text-2);
+      }
+
+      .count--many {
+        background: rgba(245, 184, 75, 0.14);
+        color: var(--warn);
+      }
+
+      /* ---------- site map (wireframe) ---------- */
+
+      .sitemap {
+        display: grid;
+        grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+        gap: 28px;
+        align-items: start;
+        margin-top: 22px;
+      }
+
+      .browser {
+        border: 1px solid var(--line-2);
+        border-radius: 16px;
+        overflow: hidden;
+        background: #0d121b;
+        box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+      }
+
+      .browser-bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--line);
+        background: #141a25;
+      }
+
+      .browser-bar i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #343c4b;
+      }
+
+      .browser-bar b {
+        flex: 1;
+        margin-inline-start: 8px;
+        height: 16px;
+        border-radius: 6px;
+        background: #1d2431;
+      }
+
+      .wf {
+        display: grid;
+        gap: 7px;
+        padding: 10px;
+      }
+
+      .wf-block {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 40px;
+        padding: 8px 10px 8px 34px;
+        border-radius: 9px;
+        background: #151c28;
+        border: 1px solid var(--line);
+      }
+
+      .wf-block .n {
+        position: absolute;
+        inset-inline-end: 8px;
+        top: 50%;
+        translate: 0 -50%;
+        display: grid;
+        place-items: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        font-size: 11px;
+        font-weight: 800;
+        color: #fff;
+        background: var(--blue);
+      }
+
+      .wf-block .lbl {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--text);
+        white-space: nowrap;
+        margin-inline-end: auto;
+      }
+
+      .sk {
+        display: inline-block;
+        border-radius: 4px;
+        background: #263044;
+        flex: none;
+      }
+
+      .wf-hero {
+        min-height: 92px;
+      }
+
+      .wf-hero .avatar {
+        width: 46px;
+        height: 62px;
+        border-radius: 10px 10px 4px 4px;
+        background: linear-gradient(180deg, #3a4a6e, #263044);
+      }
+
+      .legend {
+        list-style: none;
+        display: grid;
+        gap: 8px;
+      }
+
+      .legend li {
+        display: grid;
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: 12px;
+        align-items: start;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.025);
+        border: 1px solid var(--line);
+        font-size: 14.5px;
+        line-height: 1.8;
+      }
+
+      .legend .n {
+        display: grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        margin-top: 2px;
+        border-radius: 50%;
+        font-size: 13px;
+        font-weight: 800;
+        color: #fff;
+        background: var(--blue);
+      }
+
+      .legend b {
+        display: block;
+        color: var(--ink);
+        font-size: 15px;
+      }
+
+      /* ---------- panel map ---------- */
+
+      .panel {
+        display: grid;
+        grid-template-columns: 230px minmax(0, 1fr);
+        margin-top: 20px;
+        border: 1px solid var(--line-2);
+        border-radius: 16px;
+        overflow: hidden;
+        background: #0e131c;
+        font-size: 13.5px;
+        line-height: 1.8;
+      }
+
+      .panel-nav {
+        padding: 16px 14px;
+        background: #121823;
+        border-inline-end: 1px solid var(--line);
+      }
+
+      .panel-nav .grp {
+        margin-top: 12px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--soft);
+      }
+
+      .panel-nav .grp:first-child {
+        margin-top: 0;
+      }
+
+      .panel-nav div.it {
+        padding: 2px 10px;
+        border-radius: 7px;
+        color: var(--text-2);
+      }
+
+      .panel-nav div.it.on {
+        background: rgba(255, 255, 255, 0.07);
+        color: var(--ink);
+      }
+
+      .panel-main {
+        padding: 18px 20px;
+      }
+
+      .panel-main .ttl {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--ink);
+      }
+
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+        margin-top: 12px;
+        border-bottom: 1px solid var(--line);
+        color: var(--soft);
+      }
+
+      .tabs span {
+        padding-bottom: 6px;
+      }
+
+      .tabs span.on {
+        color: var(--ink);
+        border-bottom: 2px solid var(--accent);
+      }
+
+      .fake-field {
+        margin-top: 12px;
+      }
+
+      .fake-field label {
+        display: block;
+        font-size: 12.5px;
+        color: var(--text);
+      }
+
+      .fake-field div {
+        margin-top: 4px;
+        height: 30px;
+        border-radius: 6px;
+        background: #19202c;
+        border: 1px solid var(--line);
+      }
+
+      .fake-field .img {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: auto;
+        padding: 6px;
+      }
+
+      .fake-field .img i {
+        width: 38px;
+        height: 38px;
+        border-radius: 6px;
+        background: linear-gradient(135deg, #3a4a6e, #22314f);
+      }
+
+      .fake-field .img em {
+        font-style: normal;
+        font-size: 12px;
+        color: var(--text);
+        margin-inline-end: auto;
+      }
+
+      .fake-field .img b {
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        font-size: 13px;
+        color: var(--text-2);
+        background: rgba(255, 255, 255, 0.07);
+      }
+
+      .fake-field .img b.hl {
+        outline: 2px solid var(--warn);
+        outline-offset: 2px;
+        color: var(--warn);
+      }
+
+      .callout-tag {
+        display: inline-block;
+        margin-top: 8px;
+        font-size: 12.5px;
+        color: var(--warn);
+      }
+
+      /* ---------- faq ---------- */
+
+      details {
+        margin-top: 10px;
+        border: 1px solid var(--line);
+        border-radius: var(--r-sm);
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 14px 20px;
+        font-weight: 700;
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      summary::-webkit-details-marker {
+        display: none;
+      }
+
+      summary::before {
+        content: '+';
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 24px;
+        height: 24px;
+        border-radius: 8px;
+        font-weight: 400;
+        color: var(--accent);
+        background: var(--chip);
+        transition: rotate 0.25s var(--ease);
+      }
+
+      details[open] summary::before {
+        rotate: 45deg;
+      }
+
+      details > div {
+        padding: 0 20px 16px 20px;
+        padding-inline-start: 56px;
+        font-size: 15.5px;
+      }
+
+      /* ---------- cheat sheet ---------- */
+
+      .cheat {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 24px;
+        margin-top: 18px;
+      }
+
+      .cheat div {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: baseline;
+        padding: 10px 0;
+        border-bottom: 1px dashed var(--line-2);
+        font-size: 15px;
+      }
+
+      .cheat div span:first-child {
+        color: var(--ink);
+      }
+
+      footer.end {
+        margin-top: 64px;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+        font-size: 13.5px;
+        color: var(--soft);
+      }
+
+      /* ---------- responsive ---------- */
+
+      @media screen and (max-width: 1000px) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 0;
+        }
+        .toc {
+          position: static;
+          max-height: none;
+          margin-top: 24px;
+          order: 2;
+        }
+        main {
+          display: contents;
+        }
+        .cover {
+          order: 1;
+        }
+        main > section,
+        main > footer {
+          order: 3;
+        }
+      }
+
+      @media screen and (max-width: 760px) {
+        body {
+          font-size: 16px;
+        }
+        .grid--2,
+        .grid--3,
+        .cheat,
+        .sitemap {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .panel {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .panel-nav {
+          display: none;
+        }
+        .card {
+          padding: 20px;
+        }
+        .cover {
+          padding-top: 40px;
+        }
+      }
+
+      /* ---------- print / PDF ---------- */
+
+      @page {
+        size: A4;
+        margin: 16mm 14mm 18mm;
+      }
+
+      @media print {
+        :root {
+          color-scheme: light;
+          --ink: #10141c;
+          --ink-2: #0b0f16;
+          --text: #3b4350;
+          --text-2: #2a313c;
+          --soft: #6b7482;
+          --accent: #3a5bdc;
+          --line: #e2e6ee;
+          --line-2: #d3d9e4;
+          --chip: #eef1ff;
+          --warn: #a8670a;
+        }
+
+        *,
+        *::before,
+        *::after {
+          box-shadow: none !important;
+        }
+
+        body {
+          background: #fff;
+          font-size: 11.5pt;
+          line-height: 1.95;
+        }
+
+        .toc,
+        .cover-actions,
+        .no-print {
+          display: none !important;
+        }
+
+        .layout {
+          display: block;
+          padding: 0;
+          max-width: none;
+        }
+
+        .cover {
+          padding: 70mm 0 0;
+          min-height: 250mm;
+          break-after: page;
+        }
+
+        .cover h1 {
+          font-size: 34pt;
+        }
+
+        section.chapter {
+          padding-top: 0;
+          break-before: page;
+        }
+
+        section.chapter.flow {
+          break-before: auto;
+          padding-top: 14mm;
+        }
+
+        .card,
+        .note,
+        .legend li,
+        tr,
+        details,
+        ol.steps > li,
+        .panel,
+        .browser {
+          break-inside: avoid;
+        }
+
+        h2,
+        h3,
+        h4 {
+          break-after: avoid;
+        }
+
+        .card {
+          background: #fff;
+          box-shadow: none;
+        }
+
+        code,
+        .path span {
+          background: #f1f3f7;
+        }
+
+        .ui {
+          background: #eef0f4;
+          color: #10141c;
+          border-color: #cfd5df;
+        }
+
+        .ui--primary {
+          background: #10141c;
+          color: #fff;
+        }
+
+        .ui--danger {
+          background: #fdecee;
+          color: #b4232f;
+          border-color: #f3b5bc;
+        }
+
+        .note--tip {
+          background: #f2f5ff;
+        }
+        .note--ok {
+          background: #effbf6;
+        }
+        .note--warn {
+          background: #fff8ea;
+        }
+        .note--danger {
+          background: #fff0f2;
+        }
+
+        th {
+          background: #f6f7fa;
+        }
+
+        .count--one {
+          background: #f1f3f7;
+        }
+
+        .count--many {
+          background: #fff3dc;
+        }
+
+        details > div {
+          display: block !important;
+        }
+
+        details summary::before {
+          display: none;
+        }
+
+        .browser,
+        .panel,
+        .wf-block,
+        .panel-nav,
+        .browser-bar,
+        .fake-field div {
+          background: #f7f8fb !important;
+          box-shadow: none;
+        }
+
+        .sk,
+        .browser-bar b,
+        .browser-bar i {
+          background: #dfe4ec;
+        }
+
+        .wf-hero .avatar,
+        .fake-field .img i {
+          background: #c9d2e3;
+        }
+
+        .panel-nav div.it.on,
+        .legend li {
+          background: #f3f5f9;
+        }
+
+        .pill::before {
+          box-shadow: none;
+        }
+
+        a {
+          color: var(--accent);
+        }
+
+        footer.end {
+          break-before: avoid;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="layout">
+      <nav class="toc" aria-label="فهرست">
+        <h2>فهرست</h2>
+        <ol>
+          <li><a href="#start">پیش از شروع</a></li>
+          <li><a href="#login">ورود به پنل</a></li>
+          <li><a href="#panel">آشنایی با پنل</a></li>
+          <li><a href="#map">نقشه‌ی سایت</a></li>
+          <li><a href="#basics">کارهای روزمره</a></li>
+          <li><a href="#images">تصاویر</a></li>
+          <li><a href="#sections">بخش‌به‌بخش سایت</a></li>
+          <li><a href="#videos">ریلز و ویدیو</a></li>
+          <li><a href="#users">کاربران و رمز عبور</a></li>
+          <li><a href="#faq">مشکلات رایج</a></li>
+          <li><a href="#cheat">خلاصه‌ی یک‌صفحه‌ای</a></li>
+        </ol>
+      </nav>
+
+      <main>
+        <!-- ============ COVER ============ -->
+        <header class="cover">
+          <span class="pill">راهنمای مدیریت محتوا</span>
+          <h1>سایت را خودتان<br /><span class="acc">به‌روز کنید</span></h1>
+          <p class="lead">
+            هر متن، عکس، لینک و ویدیویی که روی سایت می‌بینید از «پنل مدیریت» می‌آید. این راهنما
+            قدم‌به‌قدم نشان می‌دهد هر چیز کجاست و چطور عوضش کنید؛ بدون نیاز به برنامه‌نویس.
+          </p>
+          <div class="cover-actions">
+            <a class="btn btn--primary" href="/admin" target="_blank" rel="noreferrer"
+              >ورود به پنل مدیریت</a
+            >
+            <button class="btn" type="button" onclick="window.print()">
+              چاپ یا ذخیره به‌صورت PDF
+            </button>
+          </div>
+          <p class="meta">نسخه‌ی آذر ۱۴۰۵ · حدود ۲۰ دقیقه مطالعه</p>
+        </header>
+
+        <!-- ============ 1. START ============ -->
+        <section class="chapter" id="start">
+          <div class="chapter-head">
+            <span class="chapter-num">۱</span>
+            <h2>پیش از شروع: سه نکته‌ی طلایی</h2>
+          </div>
+          <p class="intro">اگر فقط یک بخش از این راهنما را می‌خوانید، همین سه نکته را بخوانید.</p>
+
+          <div class="grid grid--3">
+            <div class="card golden">
+              <span class="icon" aria-hidden="true">💾</span>
+              <h4>بدون «ذخیره»، چیزی عوض نمی‌شود</h4>
+              <p>
+                بعد از هر تغییر، دکمه‌ی <span class="ui ui--primary">ذخیره</span> بالای صفحه را
+                بزنید. بعد از ذخیره، تغییر <strong>همان لحظه</strong> روی سایت است؛ فقط صفحه‌ی سایت
+                را یک بار رفرش کنید.
+              </p>
+            </div>
+            <div class="card golden">
+              <span class="icon" aria-hidden="true">🗑️</span>
+              <h4>حذف، برگشت ندارد</h4>
+              <p>
+                پنل «سطل زباله» ندارد. اگر چیزی را حذف کنید، برای همیشه پاک می‌شود. اگر فقط
+                می‌خواهید چیزی موقتاً دیده نشود، به‌جای حذف آن را
+                <a href="#hide">پنهان کنید</a>.
+              </p>
+            </div>
+            <div class="card golden">
+              <span class="icon" aria-hidden="true">⛔</span>
+              <h4>دکمه‌ی «محتوای نمونه» را نزنید</h4>
+              <p>
+                در داشبورد دکمه‌ای برای ساخت «محتوای نمونه» هست. این دکمه
+                <strong>همه‌ی نمونه‌کارها و عکس‌های واقعی را پاک می‌کند.</strong> فقط برای
+                راه‌اندازی اولیه‌ی سایت بود.
+              </p>
+            </div>
+          </div>
+
+          <div class="note note--ok">
+            <span class="ic" aria-hidden="true">✅</span>
+            <div>
+              <strong class="t">نگران خراب کردن سایت نباشید.</strong>
+              پنل اجازه نمی‌دهد چیزی را ذخیره کنید که سایت را از کار بیندازد. اگر فیلد لازمی خالی
+              باشد یا لینکی اشتباه باشد، فیلد قرمز می‌شود و پیغام راهنما می‌دهد.
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 2. LOGIN ============ -->
+        <section class="chapter flow" id="login">
+          <div class="chapter-head">
+            <span class="chapter-num">۲</span>
+            <h2>ورود به پنل</h2>
+          </div>
+
+          <div class="card">
+            <ol class="steps">
+              <li>
+                در مرورگر، آدرس سایت را بنویسید و در آخرش <code>/admin</code> اضافه کنید. مثلاً:
+                <code>yoursite.com/admin</code>
+              </li>
+              <li>
+                <span class="field">ایمیل</span> و <span class="field">رمز عبور</span> خود را وارد
+                کنید و <span class="ui ui--primary">ورود</span> را بزنید.
+              </li>
+              <li>
+                وارد <strong>داشبورد</strong> می‌شوید: صفحه‌ای با کارت همه‌ی بخش‌ها. از این‌جا یا از
+                منوی کناری به هر بخش بروید.
+              </li>
+            </ol>
+          </div>
+
+          <div class="note note--tip">
+            <span class="ic" aria-hidden="true">💡</span>
+            <div>
+              این صفحه را در مرورگر <strong>نشانه‌گذاری (Bookmark)</strong> کنید. برای خروج، از
+              پایین منوی کناری <span class="ui">خروج</span> را بزنید. اگر رمز را فراموش کردید، کاربر
+              دیگری از پنل می‌تواند برایتان رمز تازه بگذارد (<a href="#users">فصل ۹</a>).
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 3. PANEL ============ -->
+        <section class="chapter" id="panel">
+          <div class="chapter-head">
+            <span class="chapter-num">۳</span>
+            <h2>آشنایی با پنل</h2>
+          </div>
+          <p class="intro">پنل دو نوع چیز دارد و فهمیدن تفاوتشان کار را خیلی ساده می‌کند:</p>
+
+          <div class="grid grid--2">
+            <div class="card">
+              <h4>📄 «صفحه‌ها»: یک نسخه، چند تب</h4>
+              <p>
+                <strong>صفحه‌ی اصلی</strong> و <strong>تنظیمات سایت</strong> فقط یک نسخه دارند.
+                بازشان می‌کنید، متن را عوض می‌کنید، ذخیره می‌کنید. هر بخش سایت یک
+                <strong>تب</strong> جدا دارد (هیرو، فعالیت‌ها، اینستاگرام، …).
+              </p>
+            </div>
+            <div class="card">
+              <h4>🗂️ «مجموعه‌ها»: فهرستی از موارد</h4>
+              <p>
+                <strong>ریلزها، ویدیوها، کارهای گرافیکی، عکس‌ها و لوگوها</strong> فهرست هستند.
+                می‌توانید مورد تازه اضافه کنید، موردی را ویرایش یا حذف کنید و ترتیبشان را عوض کنید.
+              </p>
+            </div>
+          </div>
+
+          <h3>منوی کناری</h3>
+          <div class="panel" aria-hidden="true">
+            <div class="panel-nav">
+              <div class="grp">صفحه‌ی اصلی</div>
+              <div class="it on">صفحه‌ی اصلی</div>
+              <div class="it">تنظیمات سایت</div>
+              <div class="grp">نمونه‌کارها</div>
+              <div class="it">همکاری‌ها و بازنشر</div>
+              <div class="it">ریلزها</div>
+              <div class="it">تیزرها و ویدیوها</div>
+              <div class="it">کارهای گرافیکی</div>
+              <div class="it">عکس‌های خبری</div>
+              <div class="it">موضوع‌های عکس</div>
+              <div class="grp">رسانه</div>
+              <div class="it">رسانه‌ها</div>
+              <div class="grp">تنظیمات</div>
+              <div class="it">کاربران</div>
+            </div>
+            <div class="panel-main">
+              <div class="ttl">صفحه‌ی اصلی <span class="ui ui--primary">ذخیره</span></div>
+              <div class="tabs">
+                <span class="on">هیرو</span><span>همکاری‌ها</span><span>فعالیت‌ها</span
+                ><span>اینستاگرام</span><span>ریلز برندها</span><span>ویدیوها</span
+                ><span>گرافیک</span><span>عکاسی خبری</span>
+              </div>
+              <div class="fake-field">
+                <label>خط اول عنوان *</label>
+                <div></div>
+              </div>
+              <div class="fake-field">
+                <label>متن معرفی</label>
+                <div style="height: 52px"></div>
+              </div>
+              <div class="fake-field">
+                <label>پرتره (دوربری‌شده)</label>
+                <div class="img"><i></i><em>hero-portrait.png</em><b>✎</b><b>×</b></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>گروه منو</th>
+                  <th>چه چیزی آن‌جاست</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>صفحه‌ی اصلی</td>
+                  <td>
+                    <strong>صفحه‌ی اصلی:</strong> متن‌ها و عکس‌های ثابت هر بخش سایت.<br />
+                    <strong>تنظیمات سایت:</strong> نام، عنوان شغلی، راه‌های ارتباطی فوتر، و متن گوگل
+                    و اشتراک‌گذاری.
+                  </td>
+                </tr>
+                <tr>
+                  <td>نمونه‌کارها</td>
+                  <td>
+                    فهرست لوگوها، ریلزها، ویدیوها، کارهای گرافیکی، عکس‌های خبری و موضوع‌های عکس.
+                  </td>
+                </tr>
+                <tr>
+                  <td>رسانه</td>
+                  <td>کتابخانه‌ی همه‌ی عکس‌های آپلودشده (<a href="#library">بیشتر بخوانید</a>).</td>
+                </tr>
+                <tr>
+                  <td>تنظیمات</td>
+                  <td>کاربرانی که می‌توانند وارد پنل شوند.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note note--tip">
+            <span class="ic" aria-hidden="true">💡</span>
+            <div>
+              زیر عنوان بیشتر فیلدها یک <strong>توضیح کوچک خاکستری</strong> هست که می‌گوید آن فیلد
+              کجای سایت دیده می‌شود. فیلدهایی که کنارشان <strong>*</strong> دارند اجباری‌اند.
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 4. SITE MAP ============ -->
+        <section class="chapter" id="map">
+          <div class="chapter-head">
+            <span class="chapter-num">۴</span>
+            <h2>نقشه‌ی سایت: هر بخش از کجا عوض می‌شود؟</h2>
+          </div>
+          <p class="intro">
+            سایت یک صفحه‌ی بلند است. این تصویر بخش‌ها را از بالا به پایین نشان می‌دهد. شماره‌ی هر
+            بخش را در فهرست کنارش پیدا کنید.
+          </p>
+
+          <div class="sitemap">
+            <div class="browser" aria-hidden="true">
+              <div class="browser-bar"><i></i><i></i><i></i><b></b></div>
+              <div class="wf">
+                <div class="wf-block" style="min-height: 30px">
+                  <span class="lbl">منو</span>
+                  <span class="sk" style="width: 22px; height: 6px"></span>
+                  <span class="sk" style="width: 22px; height: 6px"></span>
+                  <span class="sk" style="width: 22px; height: 6px"></span>
+                  <span class="n">۱</span>
+                </div>
+                <div class="wf-block wf-hero">
+                  <span class="lbl">هیرو</span>
+                  <span style="display: grid; gap: 5px">
+                    <span class="sk" style="width: 84px; height: 9px"></span>
+                    <span class="sk" style="width: 60px; height: 7px; background: #3a4f8f"></span>
+                    <span class="sk" style="width: 90px; height: 5px"></span>
+                  </span>
+                  <span class="sk avatar"></span>
+                  <span class="n">۲</span>
+                </div>
+                <div class="wf-block">
+                  <span class="lbl">همکاری‌ها</span>
+                  <span class="sk" style="width: 26px; height: 9px"></span>
+                  <span class="sk" style="width: 26px; height: 9px"></span>
+                  <span class="sk" style="width: 26px; height: 9px"></span>
+                  <span class="sk" style="width: 26px; height: 9px"></span>
+                  <span class="n">۳</span>
+                </div>
+                <div class="wf-block">
+                  <span class="lbl">فعالیت‌ها</span>
+                  <span class="sk" style="width: 34px; height: 26px"></span>
+                  <span class="sk" style="width: 34px; height: 26px"></span>
+                  <span class="sk" style="width: 34px; height: 26px"></span>
+                  <span class="n">۴</span>
+                </div>
+                <div class="wf-block">
+                  <span class="lbl">اینستاگرام</span>
+                  <span class="sk" style="width: 40px; height: 30px; border-radius: 6px"></span>
+                  <span class="sk" style="width: 16px; height: 30px"></span>
+                  <span class="sk" style="width: 16px; height: 30px"></span>
+                  <span class="sk" style="width: 16px; height: 30px"></span>
+                  <span class="n">۵</span>
+                </div>
+                <div class="wf-block">
+                  <span class="lbl">ریلز برندها</span>
+                  <span class="sk" style="width: 16px; height: 28px"></span>
+                  <span class="sk" style="width: 16px; height: 28px"></span>
+                  <span class="sk" style="width: 16px; height: 28px"></span>
+                  <span class="sk" style="width: 16px; height: 28px"></span>
+                  <span class="n">۶</span>
+                </div>
+                <div class="wf-block">
+                  <span class="lbl">ویدیوها</span>
+                  <span class="sk" style="width: 58px; height: 32px"></span>
+                  <span class="sk" style="width: 34px; height: 19px"></span>
+                  <span class="sk" style="width: 34px; height: 19px"></span>
+                  <span class="n">۷</span>
+                </div>
+                <div class="wf-block">
+                  <span class="lbl">گرافیک</span>
+                  <span class="sk" style="width: 22px; height: 30px"></span>
+                  <span class="sk" style="width: 22px; height: 20px"></span>
+                  <span class="sk" style="width: 22px; height: 26px"></span>
+                  <span class="sk" style="width: 22px; height: 16px"></span>
+                  <span class="n">۸</span>
+                </div>
+                <div class="wf-block">
+                  <span class="lbl">عکاسی خبری</span>
+                  <span class="sk" style="width: 30px; height: 22px"></span>
+                  <span class="sk" style="width: 30px; height: 22px"></span>
+                  <span class="sk" style="width: 30px; height: 22px"></span>
+                  <span class="n">۹</span>
+                </div>
+                <div class="wf-block">
+                  <span class="lbl">فوتر (تماس)</span>
+                  <span class="sk" style="width: 40px; height: 6px"></span>
+                  <span class="sk" style="width: 40px; height: 6px"></span>
+                  <span class="n">۱۰</span>
+                </div>
+              </div>
+            </div>
+
+            <ol class="legend">
+              <li>
+                <span class="n">۱</span>
+                <div>
+                  <b>منوی بالا</b>
+                  نام کوتاه: <span class="path"><span>تنظیمات سایت</span><span>هویت</span></span
+                  >. لینک‌های منو: فیلد «عنوان در منوی بالا» در تب هر بخش.
+                </div>
+              </li>
+              <li>
+                <span class="n">۲</span>
+                <div>
+                  <b>هیرو (معرفی و پرتره)</b>
+                  <span class="path"><span>صفحه‌ی اصلی</span><span>هیرو</span></span>
+                </div>
+              </li>
+              <li>
+                <span class="n">۳</span>
+                <div>
+                  <b>همکاری‌ها و بازنشر</b>
+                  عنوان: تب «همکاری‌ها». لوگوها:
+                  <span class="path"><span>نمونه‌کارها</span><span>همکاری‌ها و بازنشر</span></span>
+                </div>
+              </li>
+              <li>
+                <span class="n">۴</span>
+                <div>
+                  <b>فعالیت‌ها و سوابق کاری</b>
+                  <span class="path"><span>صفحه‌ی اصلی</span><span>فعالیت‌ها</span></span>
+                </div>
+              </li>
+              <li>
+                <span class="n">۵</span>
+                <div>
+                  <b>اینستاگرام (پروفایل و ریلزهای وایرال)</b>
+                  متن‌ها: تب «اینستاگرام». ریلزها:
+                  <span class="path"><span>ریلزها</span><span>بخش نمایش: پیج من</span></span>
+                </div>
+              </li>
+              <li>
+                <span class="n">۶</span>
+                <div>
+                  <b>ریلز برندها</b>
+                  متن‌ها: تب «ریلز برندها». ریلزها:
+                  <span class="path"><span>ریلزها</span><span>بخش نمایش: برای برندها</span></span>
+                </div>
+              </li>
+              <li>
+                <span class="n">۷</span>
+                <div>
+                  <b>تیزرها و ویدیوها</b>
+                  متن‌ها: تب «ویدیوها». ویدیوها:
+                  <span class="path"><span>نمونه‌کارها</span><span>تیزرها و ویدیوها</span></span>
+                </div>
+              </li>
+              <li>
+                <span class="n">۸</span>
+                <div>
+                  <b>طراحی گرافیک</b>
+                  متن‌ها: تب «گرافیک». کارها:
+                  <span class="path"><span>نمونه‌کارها</span><span>کارهای گرافیکی</span></span>
+                </div>
+              </li>
+              <li>
+                <span class="n">۹</span>
+                <div>
+                  <b>عکاسی خبری</b>
+                  متن‌ها: تب «عکاسی خبری». عکس‌ها و فیلترها:
+                  <span class="path"><span>عکس‌های خبری</span></span> و
+                  <span class="path"><span>موضوع‌های عکس</span></span>
+                </div>
+              </li>
+              <li>
+                <span class="n">۱۰</span>
+                <div>
+                  <b>فوتر و راه‌های ارتباطی</b>
+                  <span class="path"><span>تنظیمات سایت</span><span>راه‌های ارتباطی</span></span>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="note note--tip">
+            <span class="ic" aria-hidden="true">🧭</span>
+            <div>
+              <strong class="t">قاعده‌ی کلی:</strong> عنوان و توضیح بالای هر بخش در
+              <strong>صفحه‌ی اصلی</strong> است؛ کارت‌ها و نمونه‌کارهای داخل همان بخش در گروه
+              <strong>نمونه‌کارها</strong>.
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 5. BASICS ============ -->
+        <section class="chapter" id="basics">
+          <div class="chapter-head">
+            <span class="chapter-num">۵</span>
+            <h2>کارهای روزمره</h2>
+          </div>
+          <p class="intro">این شش کار، تقریباً هر چیزی را که لازم دارید پوشش می‌دهد.</p>
+
+          <div class="card">
+            <h3>الف) عوض کردن یک متن</h3>
+            <ol class="steps">
+              <li>
+                از نقشه‌ی بالا پیدا کنید متن در کدام بخش است. مثلاً متن معرفی بالای سایت:
+                <span class="path"
+                  ><span>صفحه‌ی اصلی</span><span>هیرو</span><span>متن معرفی</span></span
+                >
+              </li>
+              <li>متن را پاک کنید و متن تازه را بنویسید.</li>
+              <li>
+                <span class="ui ui--primary">ذخیره</span> را بزنید. پیام سبز «با موفقیت به‌روزرسانی
+                شد» را می‌بینید.
+              </li>
+              <li>سایت را در تب دیگری باز کنید و یک بار رفرش کنید.</li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <h3>ب) افزودن یک مورد تازه (مثلاً ریلز جدید)</h3>
+            <ol class="steps">
+              <li>
+                از منوی کناری مجموعه را باز کنید:
+                <span class="path"><span>نمونه‌کارها</span><span>ریلزها</span></span>
+              </li>
+              <li>بالای فهرست، <span class="ui">ایجاد مورد جدید</span> را بزنید.</li>
+              <li>
+                فیلدها را پر کنید. فیلدهای <strong>*</strong>دار اجباری‌اند. برای عکس کاور،
+                <span class="ui">ایجاد مورد جدید</span> (آپلود عکس تازه) یا
+                <span class="ui">انتخاب از موارد موجود</span> (عکسی که قبلاً آپلود شده) را بزنید.
+              </li>
+              <li><span class="ui ui--primary">ذخیره</span> را بزنید.</li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <h3>ج) ویرایش یا حذف یک مورد</h3>
+            <p>
+              در فهرست مجموعه، روی عنوان مورد بزنید تا باز شود. تغییر دهید و ذخیره کنید. برای حذف،
+              در صفحه‌ی همان مورد از منوی <strong>⋯</strong> (سه نقطه) بالای صفحه گزینه‌ی
+              <span class="ui ui--danger">حذف</span> را بزنید و تأیید کنید. برای حذف چند مورد با هم،
+              در فهرست تیک کنارشان را بزنید.
+            </p>
+            <p>
+              <strong>ایجاد کپی:</strong> اگر مورد تازه شبیه مورد قبلی است، از همان منوی ⋯ گزینه‌ی
+              <span class="ui">ایجاد کپی</span> را بزنید و فقط تفاوت‌ها را عوض کنید.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>د) عوض کردن ترتیب نمایش</h3>
+            <p>
+              در فهرست هر مجموعه، کنار هر ردیف یک <strong>دستگیره‌ی ⋮⋮</strong> هست. ردیف را با آن
+              بگیرید و بالا یا پایین بکشید. سایت همان ترتیب را نشان می‌دهد.
+            </p>
+            <div class="note note--warn">
+              <span class="ic" aria-hidden="true">⚠️</span>
+              <div>
+                <strong class="t">استثناها:</strong>
+                ریلزهای «پیج من» خودکار بر اساس <strong>تعداد بازدید</strong> مرتب می‌شوند
+                (پربازدیدترین اول، با نشان «پربازدیدترین»). برای جابه‌جایی‌شان، عدد بازدید را درست
+                وارد کنید. در «تیزرها و ویدیوها» <strong>اولین ویدیو بزرگ‌تر</strong> نمایش داده
+                می‌شود؛ بهترین ویدیو را اول بگذارید.
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="hide">
+            <h3>هـ) پنهان کردن یک بخش کامل</h3>
+            <p>
+              در تب همان بخش در <strong>صفحه‌ی اصلی</strong>، تیک
+              <span class="field">این بخش نمایش داده شود</span> را بردارید و ذخیره کنید. بخش و لینکش
+              در منو هر دو پنهان می‌شوند و هیچ چیزی پاک نمی‌شود. برای برگرداندن، دوباره تیک بزنید.
+            </p>
+            <p>
+              اگر فقط می‌خواهید بخشی در منو نباشد ولی در صفحه بماند، فیلد
+              <span class="field">عنوان در منوی بالا</span> را خالی کنید.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>و) رنگی کردن چند کلمه از عنوان</h3>
+            <p>
+              کلمه‌هایی را که باید آبی (رنگ تأکیدی سایت) دیده شوند بین <strong>دو ستاره</strong>
+              بگذارید:
+            </p>
+            <div class="grid grid--2">
+              <div>
+                <h4>در پنل می‌نویسید</h4>
+                <code class="fa">ریلزهایی که *وایرال شدند*</code>
+              </div>
+              <div>
+                <h4>در سایت می‌بینید</h4>
+                <strong style="font-size: 19px"
+                  >ریلزهایی که <span class="acc">وایرال شدند</span></strong
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>درباره‌ی عددها</h3>
+            <ul class="dots">
+              <li>عددها را انگلیسی یا فارسی بنویسید؛ سایت خودش فارسی نشانشان می‌دهد.</li>
+              <li>
+                <strong>تعداد بازدید</strong> را عدد کامل و بدون ویرگول بنویسید:
+                <code>4200000</code>. سایت آن را «۴٫۲M» نشان می‌دهد.
+              </li>
+              <li>
+                <strong>مدت ویدیو</strong> را مثل <code class="fa">۱:۲۴</code> بنویسید
+                (دقیقه:ثانیه).
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============ 6. IMAGES ============ -->
+        <section class="chapter" id="images">
+          <div class="chapter-head">
+            <span class="chapter-num">۶</span>
+            <h2>تصاویر: آپلود، جایگزینی و نکته‌ها</h2>
+          </div>
+          <p class="intro">
+            مهم‌ترین چیزی که درباره‌ی عکس‌ها باید بدانید: همه‌ی عکس‌ها در یک
+            <strong>کتابخانه</strong> نگه‌داری می‌شوند و هر بخش سایت فقط به یکی از آن‌ها
+            <strong>اشاره</strong> می‌کند.
+          </p>
+
+          <h3 id="library">کتابخانه‌ی «رسانه‌ها» چیست؟</h3>
+          <p>
+            هر عکسی که جایی آپلود کنید، در
+            <span class="path"><span>رسانه</span><span>رسانه‌ها</span></span>
+            ذخیره می‌شود. یک عکس می‌تواند در چند جای سایت استفاده شود. به همین خاطر دو راه برای عوض
+            کردن عکس هست:
+          </p>
+
+          <div class="grid grid--2">
+            <div class="card">
+              <h4>۱. فقط در یک جا عوض شود</h4>
+              <p>
+                عکس آن بخش را برمی‌دارید و عکس دیگری می‌گذارید. عکس قبلی در کتابخانه می‌ماند و جاهای
+                دیگر دست نمی‌خورند. <strong>تقریباً همیشه همین را می‌خواهید.</strong>
+              </p>
+            </div>
+            <div class="card">
+              <h4>۲. همه‌جا با هم عوض شود</h4>
+              <p>
+                فایلِ خودِ عکس را در کتابخانه عوض می‌کنید. هر جای سایت که از آن عکس استفاده شده، عکس
+                تازه را نشان می‌دهد.
+              </p>
+            </div>
+          </div>
+
+          <h3>راه ۱: عوض کردن عکس فقط در یک جا</h3>
+          <div class="card">
+            <ol class="steps">
+              <li>
+                بخشی را که عکسش را می‌خواهید باز کنید. مثلاً پرتره‌ی بالای سایت:
+                <span class="path"
+                  ><span>صفحه‌ی اصلی</span><span>هیرو</span><span>پرتره (دوربری‌شده)</span></span
+                >
+              </li>
+              <li>
+                کنار عکس فعلی دکمه‌ی <strong>×</strong> را بزنید تا عکس از این فیلد برداشته شود (از
+                کتابخانه پاک نمی‌شود).
+                <div class="fake-field" aria-hidden="true" style="max-width: 360px">
+                  <div class="img">
+                    <i></i><em>hero-portrait.png</em><b>✎</b><b class="hl">×</b>
+                  </div>
+                </div>
+              </li>
+              <li>
+                حالا دو دکمه می‌بینید:
+                <ul class="dots">
+                  <li>
+                    <span class="ui">ایجاد مورد جدید</span>: عکس تازه را از کامپیوترتان انتخاب کنید
+                    یا روی کادر بکشید و رها کنید. متن جایگزین (alt) را بنویسید و ذخیره کنید.
+                  </li>
+                  <li>
+                    <span class="ui">انتخاب از موارد موجود</span>: از عکس‌هایی که قبلاً آپلود شده یکی
+                    را انتخاب کنید.
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <span class="ui ui--primary">ذخیره</span> صفحه را بزنید.
+                <strong>این مرحله را فراموش نکنید</strong>؛ آپلود عکس به‌تنهایی صفحه را ذخیره
+                نمی‌کند.
+              </li>
+            </ol>
+          </div>
+
+          <h3>راه ۲: عوض کردن عکس در همه‌جا</h3>
+          <div class="card">
+            <ol class="steps">
+              <li>
+                <span class="path"><span>رسانه</span><span>رسانه‌ها</span></span> را باز کنید و عکس
+                را پیدا کنید (کادر جست‌وجو بالای فهرست کمک می‌کند).
+              </li>
+              <li>روی عکس بزنید تا صفحه‌اش باز شود.</li>
+              <li>کنار فایل فعلی <strong>×</strong> را بزنید و فایل تازه را انتخاب کنید.</li>
+              <li><span class="ui ui--primary">ذخیره</span> را بزنید.</li>
+            </ol>
+            <div class="note note--tip">
+              <span class="ic" aria-hidden="true">💡</span>
+              <div>
+                راه ۲ برای وقتی خوب است که مثلاً نسخه‌ی باکیفیت‌ترِ همان عکس را دارید. اگر عکس کاملاً
+                متفاوت است، راه ۱ امن‌تر است.
+              </div>
+            </div>
+          </div>
+
+          <h3 id="multi">کدام بخش‌ها چند عکس دارند؟</h3>
+          <p>
+            بعضی بخش‌ها فقط یک عکس دارند و بعضی برای <strong>هر کارت یا هر مورد</strong> یک عکس جدا.
+            برای عوض کردن همه‌ی عکس‌های یک بخش چندعکسی، باید موردها را <strong>یکی‌یکی</strong> باز
+            کنید و عکس هرکدام را عوض کنید.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>جای سایت</th>
+                  <th>تعداد عکس</th>
+                  <th>از کجا عوض می‌شود</th>
+                  <th>عکس مناسب</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>پرتره‌ی هیرو</td>
+                  <td><span class="count count--one">۱ عکس</span></td>
+                  <td>
+                    <span class="path"><span>صفحه‌ی اصلی</span><span>هیرو</span></span>
+                  </td>
+                  <td>
+                    PNG با پس‌زمینه‌ی <strong>شفاف</strong> (دوربری‌شده)، عمودی. سر کمی از کادر
+                    بیرون می‌زند.
+                  </td>
+                </tr>
+                <tr>
+                  <td>لوگوهای همکاری</td>
+                  <td><span class="count count--many">۱ عکس برای هر لوگو</span></td>
+                  <td>
+                    <span class="path"><span>همکاری‌ها و بازنشر</span><span>هر مورد</span></span>
+                  </td>
+                  <td>PNG شفاف یا SVG</td>
+                </tr>
+                <tr>
+                  <td>کارت‌های فعالیت</td>
+                  <td><span class="count count--many">۱ عکس برای هر کارت</span></td>
+                  <td>
+                    <span class="path"
+                      ><span>صفحه‌ی اصلی</span><span>فعالیت‌ها</span
+                      ><span>کارت‌های فعالیت</span></span
+                    >
+                  </td>
+                  <td>کمی افقی، مثلاً ۸۰۰×۶۸۰</td>
+                </tr>
+                <tr>
+                  <td>عکس پروفایل اینستاگرام</td>
+                  <td><span class="count count--one">۱ عکس</span></td>
+                  <td>
+                    <span class="path"
+                      ><span>صفحه‌ی اصلی</span><span>اینستاگرام</span
+                      ><span>کارت پروفایل</span></span
+                    >
+                  </td>
+                  <td>مربع؛ در سایت دایره‌ای بریده می‌شود.</td>
+                </tr>
+                <tr>
+                  <td>کاور ریلزها (پیج من و برندها)</td>
+                  <td><span class="count count--many">۱ عکس برای هر ریلز</span></td>
+                  <td>
+                    <span class="path"><span>نمونه‌کارها</span><span>ریلزها</span></span>
+                  </td>
+                  <td>عمودی ۹:۱۶ (مثلاً ۱۰۸۰×۱۹۲۰)</td>
+                </tr>
+                <tr>
+                  <td>کاور ویدیوها</td>
+                  <td><span class="count count--many">۱ عکس برای هر ویدیو</span></td>
+                  <td>
+                    <span class="path"><span>نمونه‌کارها</span><span>تیزرها و ویدیوها</span></span>
+                  </td>
+                  <td>افقی ۱۶:۹ (مثلاً ۱۹۲۰×۱۰۸۰)</td>
+                </tr>
+                <tr>
+                  <td>کارهای گرافیکی</td>
+                  <td><span class="count count--many">۱ عکس برای هر کار</span></td>
+                  <td>
+                    <span class="path"><span>نمونه‌کارها</span><span>کارهای گرافیکی</span></span>
+                  </td>
+                  <td>هر نسبتی؛ چیدمان خودش تنظیم می‌شود.</td>
+                </tr>
+                <tr>
+                  <td>عکس‌های خبری</td>
+                  <td><span class="count count--many">۱ عکس برای هر مورد</span></td>
+                  <td>
+                    <span class="path"><span>نمونه‌کارها</span><span>عکس‌های خبری</span></span>
+                  </td>
+                  <td>هر نسبتی</td>
+                </tr>
+                <tr>
+                  <td>تصویر اشتراک‌گذاری</td>
+                  <td><span class="count count--one">۱ عکس</span></td>
+                  <td>
+                    <span class="path"
+                      ><span>تنظیمات سایت</span><span>سئو و اشتراک‌گذاری</span></span
+                    >
+                  </td>
+                  <td>۱۲۰۰×۶۳۰؛ وقتی لینک سایت را در تلگرام یا واتس‌اپ می‌فرستید دیده می‌شود.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h4>کارت‌های فعالیت: عکس هر کارت کجاست؟</h4>
+            <p>کارت‌های فعالیت داخل خود صفحه‌ی اصلی هستند، نه در یک مجموعه‌ی جدا:</p>
+            <ol class="steps">
+              <li>
+                <span class="path"><span>صفحه‌ی اصلی</span><span>تب فعالیت‌ها</span></span> را باز
+                کنید و پایین بروید تا به <span class="field">کارت‌های فعالیت</span> برسید.
+              </li>
+              <li>
+                کارت‌ها بسته‌اند. روی عنوان هر کارت (مثلاً «تدوین و موشن») بزنید تا باز شود؛ عنوان،
+                توضیح و تصویرش را می‌بینید.
+              </li>
+              <li>عکس را با «راه ۱» عوض کنید. برای کارت بعدی همین کار را تکرار کنید.</li>
+              <li>
+                در پایان <strong>یک بار</strong> <span class="ui ui--primary">ذخیره</span> بزنید؛
+                همه‌ی کارت‌ها با هم ذخیره می‌شوند.
+              </li>
+            </ol>
+            <p>
+              برای کارت تازه، پایین فهرست <span class="ui">افزودن فعالیت</span> را بزنید. برای حذف
+              یا جابه‌جایی، از منوی ⋯ کنار هر کارت استفاده کنید یا آن را با دستگیره بکشید.
+            </p>
+          </div>
+
+          <h3>آپلود چند عکس با هم</h3>
+          <div class="card">
+            <p>
+              وقتی می‌خواهید عکس‌های زیادی را عوض کنید (مثلاً همه‌ی عکس‌های خبری)، اول همه را یک‌جا
+              آپلود کنید و بعد در هر مورد از <span class="ui">انتخاب از موارد موجود</span> استفاده
+              کنید:
+            </p>
+            <ol class="steps">
+              <li>
+                <span class="path"><span>رسانه</span><span>رسانه‌ها</span></span> را باز کنید.
+              </li>
+              <li>
+                <span class="ui">آپلود گروهی</span> را بزنید (کنار «ایجاد مورد جدید»)، همه‌ی عکس‌ها
+                را انتخاب کنید یا بکشید و رها کنید.
+              </li>
+              <li>برای هر عکس متن جایگزین بنویسید و ذخیره کنید.</li>
+            </ol>
+            <p>
+              <strong>پوشه‌ها:</strong> برای نظم بیشتر می‌توانید در رسانه‌ها
+              <span class="ui">پوشه جدید</span> بسازید (مثلاً «ریلزها»، «عکس خبری») و عکس‌ها را در
+              آن‌ها بگذارید. پوشه‌ها فقط برای نظم پنل‌اند و روی سایت اثری ندارند.
+            </p>
+          </div>
+
+          <h3>متن جایگزین و نقطه‌ی کانونی</h3>
+          <div class="grid grid--2">
+            <div class="card">
+              <h4>متن جایگزین (alt)</h4>
+              <p>
+                یک جمله‌ی کوتاه که بگوید در عکس چه دیده می‌شود؛ مثلاً «پشت صحنه‌ی فیلم‌برداری در
+                بازار». گوگل و کسانی که عکس را نمی‌بینند از همین متن استفاده می‌کنند.
+              </p>
+            </div>
+            <div class="card">
+              <h4>نقطه‌ی کانونی</h4>
+              <p>
+                سایت گاهی لبه‌های عکس را می‌بُرد تا در کادر جا شود. در صفحه‌ی هر عکس، با
+                <span class="ui">تنظیم نقطه کانونی</span> مهم‌ترین قسمت عکس (مثلاً صورت) را مشخص کنید
+                تا هیچ‌وقت بریده نشود.
+              </p>
+            </div>
+          </div>
+
+          <h3>چک‌لیست آماده‌سازی عکس</h3>
+          <div class="card">
+            <ul class="dots">
+              <li>
+                <strong>فرمت:</strong> عکس‌ها JPG یا WebP. لوگو و پرتره‌ی دوربری‌شده PNG شفاف (لوگو
+                SVG هم می‌شود). فقط عکس آپلود می‌شود؛ ویدیو نه (<a href="#videos">فصل ۸</a>).
+              </li>
+              <li>
+                <strong>اندازه:</strong> عرض ۱۶۰۰ تا ۲۴۰۰ پیکسل کافی است. حجم زیر ۵ مگابایت. سایت
+                خودش نسخه‌ی سبک برای هر گوشی و مانیتور می‌سازد.
+              </li>
+              <li>
+                <strong>نسبت:</strong> از جدول بالا پیروی کنید؛ به‌خصوص کاور ریلز (عمودی) و ویدیو
+                (افقی).
+              </li>
+              <li><strong>متن جایگزین:</strong> هیچ عکسی را بدون alt نگذارید.</li>
+            </ul>
+          </div>
+
+          <div class="note note--danger">
+            <span class="ic" aria-hidden="true">🚫</span>
+            <div>
+              <strong class="t">عکسی را که جایی استفاده شده، از رسانه‌ها حذف نکنید.</strong>
+              جای آن در سایت خالی می‌شود. اول آن را در بخش مربوط با عکس دیگری جایگزین کنید، بعد اگر
+              خواستید از کتابخانه حذفش کنید.
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 7. SECTIONS ============ -->
+        <section class="chapter" id="sections">
+          <div class="chapter-head">
+            <span class="chapter-num">۷</span>
+            <h2>بخش‌به‌بخش سایت</h2>
+          </div>
+          <p class="intro">
+            توضیح همه‌ی فیلدها، به ترتیبی که در سایت می‌بینید. هر وقت درباره‌ی یک فیلد شک داشتید، به
+            این فصل برگردید.
+          </p>
+
+          <div class="card">
+            <h3>فیلدهای مشترک همه‌ی بخش‌ها</h3>
+            <p>تب بیشتر بخش‌ها در <strong>صفحه‌ی اصلی</strong> با این فیلدها شروع می‌شود:</p>
+            <div class="table-wrap">
+              <table>
+                <tbody>
+                  <tr>
+                    <td>این بخش نمایش داده شود</td>
+                    <td>تیکش را بردارید تا کل بخش پنهان شود.</td>
+                  </tr>
+                  <tr>
+                    <td>عنوان در منوی بالا</td>
+                    <td>متن لینک این بخش در منو. خالی بماند، در منو نمی‌آید.</td>
+                  </tr>
+                  <tr>
+                    <td>برچسب بالای عنوان</td>
+                    <td>متن کوچک داخل کادر گرد، بالای عنوان بخش.</td>
+                  </tr>
+                  <tr>
+                    <td>عنوان *</td>
+                    <td>
+                      عنوان بزرگ بخش. با ستاره رنگی می‌شود (<code class="fa">*مثل این*</code>).
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>توضیح زیر عنوان</td>
+                    <td>یک یا دو جمله زیر عنوان.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>هیرو (بالای سایت)</h3>
+            <span class="path"><span>صفحه‌ی اصلی</span><span>هیرو</span></span>
+            <ul class="dots">
+              <li><strong>خط اول عنوان:</strong> معمولاً نام شما.</li>
+              <li><strong>خط دوم عنوان (رنگی):</strong> مثلاً عنوان شغلی؛ متن انگلیسی هم می‌شود.</li>
+              <li><strong>متن معرفی:</strong> پاراگراف کوتاه معرفی.</li>
+              <li>
+                <strong>دکمه‌ی اصلی و دکمه‌ی دوم:</strong> «متن دکمه» و «مقصد». مقصد می‌تواند لینک
+                کامل باشد یا یکی از بخش‌های همین صفحه (جدول پایین).
+              </li>
+              <li><strong>پرتره (دوربری‌شده):</strong> PNG شفاف.</li>
+            </ul>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>برای رفتن به…</th>
+                    <th>در «مقصد» بنویسید</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>فعالیت‌ها</td>
+                    <td><code>#work</code></td>
+                  </tr>
+                  <tr>
+                    <td>اینستاگرام</td>
+                    <td><code>#instagram</code></td>
+                  </tr>
+                  <tr>
+                    <td>ریلز برندها</td>
+                    <td><code>#clients</code></td>
+                  </tr>
+                  <tr>
+                    <td>ویدیوها</td>
+                    <td><code>#videos</code></td>
+                  </tr>
+                  <tr>
+                    <td>گرافیک</td>
+                    <td><code>#graphics</code></td>
+                  </tr>
+                  <tr>
+                    <td>عکاسی خبری</td>
+                    <td><code>#photo</code></td>
+                  </tr>
+                  <tr>
+                    <td>راه‌های ارتباطی (فوتر)</td>
+                    <td><code>#contact</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>همکاری‌ها و بازنشر (نوار لوگوها)</h3>
+            <p>
+              عنوان در <span class="path"><span>صفحه‌ی اصلی</span><span>همکاری‌ها</span></span
+              >. هر لوگو یک مورد در
+              <span class="path"><span>نمونه‌کارها</span><span>همکاری‌ها و بازنشر</span></span
+              >:
+            </p>
+            <ul class="dots">
+              <li>
+                <strong>نام *:</strong> اگر لوگو نگذارید، همین نام به‌صورت متن نمایش داده می‌شود.
+              </li>
+              <li><strong>لوگو:</strong> PNG شفاف یا SVG.</li>
+              <li>
+                <strong>لوگو تک‌رنگ (سفید):</strong> روشن باشد همه‌ی لوگوها سفید و یکدست دیده
+                می‌شوند (پیشنهاد می‌شود). برای لوگویی که فقط رنگی معنا دارد خاموشش کنید.
+              </li>
+              <li><strong>لینک (اختیاری):</strong> مثلاً صفحه‌ای که اثر در آن بازنشر شده.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>فعالیت‌ها و سوابق کاری</h3>
+            <span class="path"><span>صفحه‌ی اصلی</span><span>فعالیت‌ها</span></span>
+            <ul class="dots">
+              <li>
+                <strong>کارت‌های فعالیت:</strong> هر کارت عنوان، توضیح و تصویر دارد (<a
+                  href="#multi"
+                  >عوض کردن عکس کارت‌ها</a
+                >).
+              </li>
+              <li>
+                <strong>سوابق کاری:</strong> عنوان و زیرعنوان، و فهرست سوابق. هر سابقه:
+                <span class="field">از</span>، <span class="field">تا</span> (مثلاً «اکنون»)،
+                <span class="field">سمت</span> و <span class="field">مجموعه</span>. برای سابقه‌ی
+                تازه، <span class="ui">افزودن سابقه</span> را بزنید و آن را با دستگیره به جای درست
+                بکشید.
+              </li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>اینستاگرام</h3>
+            <span class="path"><span>صفحه‌ی اصلی</span><span>اینستاگرام</span></span>
+            <ul class="dots">
+              <li>
+                <strong>کارت پروفایل:</strong> نام کاربری (بدون @)، لینک پیج، تصویر پروفایل، بیو و
+                تعداد پست، دنبال‌کننده و دنبال‌شونده. هر خط بیو در سایت با « · » کنار هم می‌آید.
+              </li>
+              <li>
+                <strong>عدد شاخص:</strong> عدد بزرگ کنار کارت که هنگام دیدن، از صفر شمرده می‌شود.
+                مثلاً عدد <code>10</code>، واحد <code>M</code>، توضیح «بازدید در کمتر از یک ماه».
+              </li>
+              <li><strong>متن دکمه‌ی پیج</strong> و <strong>راهنمای زیر ریلزها</strong>.</li>
+              <li>
+                ریلزهای این بخش از مجموعه‌ی <strong>ریلزها</strong> با «بخش نمایش: پیج من (وایرال)»
+                می‌آیند (<a href="#videos">فصل ۸</a>).
+              </li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>ریلز برندها، ویدیوها، گرافیک</h3>
+            <p>
+              تب هرکدام فقط فیلدهای مشترک را دارد. خودِ کارها در گروه
+              <strong>نمونه‌کارها</strong> هستند:
+            </p>
+            <ul class="dots">
+              <li>
+                <strong>ریلز برندها:</strong> ریلزهایی با «بخش نمایش: برای برندها». فیلد «نام برند»
+                فقط برای همین‌ها ظاهر می‌شود. ترتیبشان همان ترتیب فهرست است.
+              </li>
+              <li>
+                <strong>تیزرها و ویدیوها:</strong> عنوان، کارفرما / مجموعه، مدت، کاور ۱۶:۹ و رفتار
+                کلیک.
+              </li>
+              <li>
+                <strong>کارهای گرافیکی:</strong> عنوان، تصویر، نوع کار (پوستر، لیبل، کاور،
+                بسته‌بندی، قالب پست، هویت بصری، سایر)، کارفرما، ابزار و توضیح. با کلیک روی هر کار،
+                تصویر بزرگ همراه همین اطلاعات باز می‌شود.
+              </li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>عکاسی خبری</h3>
+            <span class="path"><span>صفحه‌ی اصلی</span><span>عکاسی خبری</span></span>
+            <ul class="dots">
+              <li>
+                <strong>موضوع‌های عکس:</strong> همان دکمه‌های فیلتر بالای گالری. اول موضوع را در
+                <span class="path"><span>موضوع‌های عکس</span></span> بسازید؛ ترتیب دکمه‌ها را
+                همان‌جا با کشیدن عوض کنید.
+              </li>
+              <li>
+                <strong>عکس‌های خبری:</strong> عنوان، عکس، موضوع (اجباری)، منتشرشده در (مثلاً
+                «خبرگزاری ایسنا»)، سال و توضیحی که در نمای بزرگ عکس می‌آید.
+              </li>
+              <li><strong>برچسب لایت‌باکس:</strong> متن کوچکی که در نمای بزرگ عکس دیده می‌شود.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>تنظیمات سایت: هویت، فوتر، گوگل</h3>
+            <span class="path"><span>صفحه‌ی اصلی</span><span>تنظیمات سایت</span></span>
+            <h4>تب «هویت»</h4>
+            <p>
+              <strong>نام کامل</strong>، <strong>نام کوتاه</strong> (لوگوی متنی منو) و
+              <strong>عنوان شغلی</strong> (کنار لوگو و در عنوان تب مرورگر).
+            </p>
+            <h4>تب «راه‌های ارتباطی» (فوتر)</h4>
+            <p><strong>عنوان فوتر</strong> و فهرست لینک‌ها. هر لینک سه چیز دارد:</p>
+            <ul class="dots">
+              <li>
+                <strong>نوع (آیکون):</strong> اینستاگرام، تلگرام، واتس‌اپ، ایمیل، تلفن، لینکدین،
+                یوتیوب یا وب‌سایت.
+              </li>
+              <li><strong>متن:</strong> مثلاً «پیج کاری».</li>
+              <li>
+                <strong>آدرس:</strong> لینک کامل. ایمیل و شماره تلفن را خالی بنویسید:
+                <code>hello@example.com</code> یا <code>09121234567</code>. سایت زیر هر لینک نسخه‌ی
+                خوانای آن را هم نشان می‌دهد (مثلاً <code>@alighasemi_iran</code>).
+              </li>
+            </ul>
+            <h4>تب «سئو و اشتراک‌گذاری»</h4>
+            <ul class="dots">
+              <li>
+                <strong>عنوان صفحه:</strong> عنوانی که در گوگل و تب مرورگر می‌آید. خالی بماند، «نام
+                کامل · عنوان شغلی» نوشته می‌شود.
+              </li>
+              <li><strong>توضیح:</strong> یکی دو جمله‌ای که گوگل زیر عنوان سایت نشان می‌دهد.</li>
+              <li>
+                <strong>تصویر اشتراک‌گذاری:</strong> ۱۲۰۰×۶۳۰؛ پیش‌نمایش لینک در پیام‌رسان‌ها.
+              </li>
+            </ul>
+            <div class="note note--tip">
+              <span class="ic" aria-hidden="true">💡</span>
+              <div>
+                گوگل و پیام‌رسان‌ها عنوان و تصویر را مدتی نگه می‌دارند؛ ممکن است تغییرشان چند روز
+                طول بکشد تا آن‌جا دیده شود. روی خود سایت فوری است.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 8. VIDEOS ============ -->
+        <section class="chapter" id="videos">
+          <div class="chapter-head">
+            <span class="chapter-num">۸</span>
+            <h2>ریلز و ویدیو: رفتار کلیک</h2>
+          </div>
+          <p class="intro">
+            هر ریلز و ویدیو یک بخش <strong>«رفتار کلیک»</strong> دارد که می‌گوید وقتی بازدیدکننده
+            روی کارت می‌زند چه اتفاقی بیفتد.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>گزینه</th>
+                  <th>چه اتفاقی می‌افتد</th>
+                  <th>در «آدرس» چه بنویسید</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>لینک (باز شدن در تب جدید)</td>
+                  <td>صفحه‌ی مقصد در تب تازه باز می‌شود.</td>
+                  <td>لینک کامل پست، مثلاً <code>https://www.instagram.com/reel/…</code></td>
+                </tr>
+                <tr>
+                  <td>ویدیوی یوتیوب</td>
+                  <td>ویدیو داخل خود سایت پخش می‌شود.</td>
+                  <td>لینک ویدیو یا Shorts، مثلاً <code>https://youtu.be/…</code></td>
+                </tr>
+                <tr>
+                  <td>فایل ویدیو</td>
+                  <td>ویدیو داخل خود سایت پخش می‌شود.</td>
+                  <td>لینک مستقیم فایل mp4 (پایین‌تر توضیح داده شده)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid grid--2">
+            <div class="card">
+              <h4>معمولاً برای ریلزها</h4>
+              <p>
+                <strong>«لینک»</strong> به پست اینستاگرام. لینک را از اینستاگرام با «Copy link»
+                بردارید.
+              </p>
+            </div>
+            <div class="card">
+              <h4>معمولاً برای تیزرها و ویدیوهای افقی</h4>
+              <p>
+                <strong>«فایل ویدیو»</strong> یا <strong>«ویدیوی یوتیوب»</strong> تا داخل سایت پخش
+                شوند.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>افزودن یک ریلز، قدم‌به‌قدم</h3>
+            <ol class="steps">
+              <li>
+                <span class="path"><span>نمونه‌کارها</span><span>ریلزها</span></span> ←
+                <span class="ui">ایجاد مورد جدید</span>
+              </li>
+              <li><strong>عنوان:</strong> مثلاً «یک روز در بازار تهران».</li>
+              <li>
+                <strong>بخش نمایش:</strong> «پیج من (وایرال)» برای بخش اینستاگرام، یا «برای برندها»
+                برای بخش ریلز برندها (آن‌وقت «نام برند» را هم بنویسید).
+              </li>
+              <li>
+                <strong>تعداد بازدید:</strong> عدد کامل، مثلاً <code>4200000</code>.
+                <strong>مدت</strong> اختیاری است.
+              </li>
+              <li><strong>تصویر پیش‌نمایش (کاور):</strong> عکس عمودی ۹:۱۶.</li>
+              <li><strong>رفتار کلیک:</strong> «لینک» و آدرس پست اینستاگرام.</li>
+              <li><span class="ui ui--primary">ذخیره</span>.</li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <h3>آپلود فایل ویدیو روی Vercel</h3>
+            <p>
+              فایل ویدیو در خود پنل آپلود نمی‌شود (فقط عکس). ویدیو را در فضای ذخیره‌سازی Vercel
+              می‌گذارید و لینکش را در پنل وارد می‌کنید. برای این کار به حساب Vercel پروژه دسترسی
+              لازم دارید.
+            </p>
+            <ol class="steps">
+              <li>
+                ویدیو را آماده کنید: <strong>MP4</strong>، حداکثر کیفیت <strong>1080p</strong>، با
+                حجم تا جای ممکن کم.
+              </li>
+              <li>
+                در <span class="ltr">vercel.com</span> وارد پروژه شوید، به تب
+                <strong>Storage</strong>
+                بروید و Blob store پروژه را باز کنید.
+              </li>
+              <li>فایل را آپلود کنید.</li>
+              <li>
+                آدرس فایل را کپی کنید. این آدرس به
+                <code>.public.blob.vercel-storage.com/….mp4</code> ختم می‌شود.
+              </li>
+              <li>
+                در پنل، رفتار کلیک ویدیو را روی «فایل ویدیو» بگذارید، آدرس را در فیلد «آدرس»
+                بچسبانید و ذخیره کنید.
+              </li>
+            </ol>
+          </div>
+
+          <div class="note note--warn">
+            <span class="ic" aria-hidden="true">⚠️</span>
+            <div>
+              <strong class="t">پیغام «این آدرس یوتیوب معتبر نیست»؟</strong>
+              لینک را مستقیم از دکمه‌ی Share یوتیوب بردارید. لینک‌های دیگر باید با
+              <code>https://</code> شروع شوند.
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 9. USERS ============ -->
+        <section class="chapter flow" id="users">
+          <div class="chapter-head">
+            <span class="chapter-num">۹</span>
+            <h2>کاربران و رمز عبور</h2>
+          </div>
+
+          <div class="grid grid--2">
+            <div class="card">
+              <h4>عوض کردن رمز خودتان</h4>
+              <ol class="steps">
+                <li>از پایین منوی کناری روی آیکون حساب کاربری بزنید.</li>
+                <li>
+                  <span class="ui">تغییر رمز عبور</span> را بزنید، رمز تازه را دو بار بنویسید.
+                </li>
+                <li><span class="ui ui--primary">ذخیره</span>.</li>
+              </ol>
+            </div>
+            <div class="card">
+              <h4>افزودن یک ویرایشگر تازه</h4>
+              <ol class="steps">
+                <li>
+                  <span class="path"><span>تنظیمات</span><span>کاربران</span></span> ←
+                  <span class="ui">ایجاد مورد جدید</span>
+                </li>
+                <li>نام، ایمیل و یک رمز عبور بنویسید و ذخیره کنید.</li>
+                <li>ایمیل و رمز را حضوری یا امن به او بدهید و بخواهید رمزش را عوض کند.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="note note--warn">
+            <span class="ic" aria-hidden="true">🔐</span>
+            <div>
+              همه‌ی کاربران به همه‌چیز دسترسی دارند، از جمله حذف کاربران دیگر. فقط به افراد مورد
+              اعتماد دسترسی بدهید و رمز را جایی ننویسید.
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 10. FAQ ============ -->
+        <section class="chapter" id="faq">
+          <div class="chapter-head">
+            <span class="chapter-num">۱۰</span>
+            <h2>مشکلات رایج</h2>
+          </div>
+
+          <details>
+            <summary>تغییرم را ذخیره کردم ولی روی سایت نمی‌بینم.</summary>
+            <div>
+              <ul class="dots">
+                <li>صفحه‌ی سایت را رفرش کنید (در گوشی، صفحه را پایین بکشید).</li>
+                <li>مطمئن شوید بعد از ذخیره پیام سبز «با موفقیت به‌روزرسانی شد» را دیدید.</li>
+                <li>آیا تیک «این بخش نمایش داده شود» آن بخش روشن است؟</li>
+                <li>برای ریلز: «بخش نمایش» درست انتخاب شده؟ (پیج من یا برای برندها)</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>دکمه‌ی ذخیره کار نمی‌کند یا فیلدی قرمز شده.</summary>
+            <div>
+              یک فیلد اجباری (<strong>*</strong>) خالی است یا آدرسی اشتباه است. صفحه را بالا و پایین
+              کنید و فیلد قرمز را پیدا کنید؛ پیغام زیرش می‌گوید مشکل چیست. در صفحه‌ی اصلی، تب‌ها را
+              هم نگاه کنید: تبی که خطا دارد علامت می‌خورد.
+            </div>
+          </details>
+
+          <details>
+            <summary>ترتیب ریلزهای اینستاگرام با کشیدن عوض نمی‌شود.</summary>
+            <div>
+              ریلزهای «پیج من» همیشه بر اساس تعداد بازدید مرتب می‌شوند. عدد بازدید را به‌روز کنید.
+            </div>
+          </details>
+
+          <details>
+            <summary>عکس در سایت بریده شده و صورت دیده نمی‌شود.</summary>
+            <div>
+              در <span class="path"><span>رسانه‌ها</span></span> روی عکس بزنید و با «تنظیم نقطه
+              کانونی» قسمت مهم عکس را مشخص کنید. اگر نسبت عکس با جدول
+              <a href="#multi">فصل ۶</a> خیلی فرق دارد، عکسی با نسبت مناسب‌تر آپلود کنید.
+            </div>
+          </details>
+
+          <details>
+            <summary>لوگوی یک برند در نوار همکاری‌ها سفیدِ یکدست شده.</summary>
+            <div>
+              در آن مورد تیک «لوگو تک‌رنگ (سفید) نمایش داده شود» را بردارید. برای لوگوهای رنگی
+              پس‌زمینه‌ی لوگو باید شفاف باشد.
+            </div>
+          </details>
+
+          <details>
+            <summary>پرتره‌ی هیرو پس‌زمینه‌ی سفید یا مربعی دارد.</summary>
+            <div>
+              عکس باید PNG با پس‌زمینه‌ی شفاف باشد. با ابزارهای حذف پس‌زمینه (مثلاً Photoshop یا
+              remove.bg) پس‌زمینه را بردارید و PNG ذخیره کنید.
+            </div>
+          </details>
+
+          <details>
+            <summary>ویدیو در سایت پخش نمی‌شود.</summary>
+            <div>
+              برای «فایل ویدیو»، آدرس باید لینک مستقیم فایل باشد (به <code>.mp4</code> ختم شود).
+              فایل را یک بار در مرورگر باز کنید؛ اگر پخش شد، لینک درست است. فرمت MP4 (H.264)
+              مطمئن‌ترین است.
+            </div>
+          </details>
+
+          <details>
+            <summary>چیزی را اشتباهی حذف کردم.</summary>
+            <div>
+              پنل حذف را برنمی‌گرداند. مورد را دوباره بسازید. اگر چیز مهمی بود، با پشتیبان فنی سایت
+              تماس بگیرید؛ ممکن است از پشتیبان پایگاه داده قابل بازیابی باشد.
+            </div>
+          </details>
+
+          <details>
+            <summary>از صفحه خارج شدم و پیغام «تغییرات ذخیره نشده» آمد.</summary>
+            <div>
+              اگر می‌خواهید تغییرات بمانند، <span class="ui">در همین صفحه بمان</span> را بزنید و بعد
+              ذخیره کنید. «بله، خارج شو» تغییرات را دور می‌ریزد.
+            </div>
+          </details>
+        </section>
+
+        <!-- ============ 11. CHEAT SHEET ============ -->
+        <section class="chapter" id="cheat">
+          <div class="chapter-head">
+            <span class="chapter-num">۱۱</span>
+            <h2>خلاصه‌ی یک‌صفحه‌ای</h2>
+          </div>
+          <p class="intro">برای وقتی که فقط می‌خواهید سریع پیدا کنید چیزی کجاست.</p>
+
+          <div class="card">
+            <div class="cheat">
+              <div>
+                <span>متن یا عکس بالای سایت</span
+                ><span class="path"><span>صفحه‌ی اصلی</span><span>هیرو</span></span>
+              </div>
+              <div>
+                <span>لوگوی همکاری تازه</span
+                ><span class="path"><span>همکاری‌ها و بازنشر</span></span>
+              </div>
+              <div>
+                <span>کارت‌های فعالیت و سوابق</span
+                ><span class="path"><span>صفحه‌ی اصلی</span><span>فعالیت‌ها</span></span>
+              </div>
+              <div>
+                <span>آمار و بیوی اینستاگرام</span
+                ><span class="path"><span>صفحه‌ی اصلی</span><span>اینستاگرام</span></span>
+              </div>
+              <div>
+                <span>ریلز تازه</span><span class="path"><span>ریلزها</span></span>
+              </div>
+              <div>
+                <span>تیزر یا ویدیوی تازه</span
+                ><span class="path"><span>تیزرها و ویدیوها</span></span>
+              </div>
+              <div>
+                <span>کار گرافیکی تازه</span><span class="path"><span>کارهای گرافیکی</span></span>
+              </div>
+              <div>
+                <span>عکس خبری تازه</span><span class="path"><span>عکس‌های خبری</span></span>
+              </div>
+              <div>
+                <span>دکمه‌ی فیلتر عکس‌ها</span><span class="path"><span>موضوع‌های عکس</span></span>
+              </div>
+              <div>
+                <span>ایمیل، تلفن، شبکه‌ها</span
+                ><span class="path"><span>تنظیمات سایت</span><span>راه‌های ارتباطی</span></span>
+              </div>
+              <div>
+                <span>نام و عنوان شغلی</span
+                ><span class="path"><span>تنظیمات سایت</span><span>هویت</span></span>
+              </div>
+              <div>
+                <span>متن گوگل و پیش‌نمایش لینک</span
+                ><span class="path"><span>تنظیمات سایت</span><span>سئو</span></span>
+              </div>
+              <div>
+                <span>همه‌ی عکس‌ها</span
+                ><span class="path"><span>رسانه</span><span>رسانه‌ها</span></span>
+              </div>
+              <div>
+                <span>ویرایشگر تازه</span
+                ><span class="path"><span>تنظیمات</span><span>کاربران</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid--3">
+            <div class="note note--ok" style="margin-top: 0">
+              <span class="ic" aria-hidden="true">💾</span>
+              <div>همیشه <strong>ذخیره</strong>، بعد رفرش سایت.</div>
+            </div>
+            <div class="note note--warn" style="margin-top: 0">
+              <span class="ic" aria-hidden="true">👁️</span>
+              <div>به‌جای حذف، <strong>پنهان</strong> کنید.</div>
+            </div>
+            <div class="note note--danger" style="margin-top: 0">
+              <span class="ic" aria-hidden="true">⛔</span>
+              <div><strong>«محتوای نمونه»</strong> را هرگز نزنید.</div>
+            </div>
+          </div>
+
+          <footer class="end">
+            این راهنما برای پنل مدیریت همین سایت نوشته شده است. اگر چیزی در پنل با این راهنما فرق
+            داشت یا سؤالی ماند، با پشتیبان فنی سایت تماس بگیرید.
+          </footer>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      // Highlight the chapter being read in the table of contents.
+      ;(() => {
+        const links = new Map(
+          [...document.querySelectorAll('.toc a')].map((a) => [a.getAttribute('href').slice(1), a]),
+        )
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue
+              for (const a of links.values()) a.classList.remove('is-active')
+              links.get(entry.target.id)?.classList.add('is-active')
+            }
+          },
+          { rootMargin: '-20% 0px -70% 0px' },
+        )
+        for (const id of links.keys()) {
+          const el = document.getElementById(id)
+          if (el) observer.observe(el)
+        }
+      })()
+    </script>
+  </body>
+</html>

@@ -14,7 +14,8 @@ post, for example) or plays the video in the **in-site player** (a video file on
 YouTube link).
 
 Which part of the admin edits each section of the page is listed in the
-[editor guide](docs/editor-guide.md) (Persian) and, field by field, in the
+[editor guide](public/guide/index.html) (Persian; `/guide/index.html` on the site, PDF in
+`docs/editor-guide.pdf`) and, field by field, in the
 [content model](docs/content-model.md).
 
 ## Quick start (local development)
@@ -62,7 +63,8 @@ Docker setup with sample content: [local development](docs/local-development.md)
 
 ## Documentation
 
-- [Editor guide](docs/editor-guide.md) (Persian, for the site's content editor)
+- [Editor guide](public/guide/index.html) (Persian, for the site's content editor; also served at
+  `/guide/index.html` and exported to [PDF](docs/editor-guide.pdf))
 - [Architecture](docs/architecture.md): project structure, data flow, caching and revalidation
 - [Content model](docs/content-model.md): collections, globals and click actions
 - [Conventions](docs/conventions.md): coding, styling and git conventions
