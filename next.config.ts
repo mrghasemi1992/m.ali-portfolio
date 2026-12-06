@@ -27,6 +27,8 @@ const nextConfig: NextConfig = {
     return webpackConfig
   },
   reactStrictMode: true,
+  // The editor guide is a static page in public/payload-guide/; give it a clean address.
+  rewrites: async () => [{ source: '/payload-guide', destination: '/payload-guide/index.html' }],
   turbopack: {
     root: path.resolve(dirname),
   },

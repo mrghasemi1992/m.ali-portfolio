@@ -130,8 +130,8 @@ upload.
 ## Editor guide
 
 The Persian onboarding guide for content editors is one static page,
-`public/payload-guide/index.html`, served at `/payload-guide/index.html` and linked from the admin
-dashboard (`BeforeDashboard`). It quotes admin labels and Payload's Persian button names, so
+`public/payload-guide/index.html`, served at `/payload-guide` (a rewrite in `next.config.ts`) and
+linked from the admin dashboard (`BeforeDashboard`). It quotes admin labels and Payload's Persian button names, so
 update it whenever a label, tab or collection changes. It has no build step: inline CSS, the Dana
 font copied next to it, and a light print layout for the browser's "Save as PDF".
 

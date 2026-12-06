@@ -15,7 +15,7 @@ const BeforeDashboard: React.FC = () => (
     <ul className={`${baseClass}__list`}>
       <li>
         تازه‌کار هستید؟{' '}
-        <a href="/payload-guide/index.html" target="_blank" rel="noreferrer">
+        <a href="/payload-guide" target="_blank" rel="noreferrer">
           راهنمای کامل پنل
         </a>{' '}
         قدم‌به‌قدم نشان می‌دهد هر چیز کجاست و چطور عوض می‌شود.
