@@ -42,6 +42,10 @@ Each section of the page is a named tab, so its data is `home.<tab>`.
 Email and phone links may be entered as a plain address or number. The footer adds `mailto:` or
 `tel:` itself.
 
+The footer shows each link's value under its label, derived from `url` by `toContactDisplayValue()`
+(`src/lib/contactLink.ts`): `@handle` for Instagram, Telegram and YouTube profiles, the number for
+phone and WhatsApp (`wa.me/…`), the bare address for email, and host plus path for everything else.
+
 ## Collections
 
 All portfolio collections are `orderable`: editors drag rows in the list view, and the site keeps
