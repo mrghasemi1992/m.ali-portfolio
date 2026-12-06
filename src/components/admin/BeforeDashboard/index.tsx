@@ -14,6 +14,13 @@ const BeforeDashboard: React.FC = () => (
     </Banner>
     <ul className={`${baseClass}__list`}>
       <li>
+        تازه‌کار هستید؟{' '}
+        <a href="/payload-guide" target="_blank" rel="noreferrer">
+          راهنمای کامل پنل
+        </a>{' '}
+        قدم‌به‌قدم نشان می‌دهد هر چیز کجاست و چطور عوض می‌شود.
+      </li>
+      <li>
         متن‌ها و تصاویر هر بخش در <strong>صفحه‌ی اصلی</strong> و نام، راه‌های ارتباطی و سئو در{' '}
         <strong>تنظیمات سایت</strong> است.
       </li>

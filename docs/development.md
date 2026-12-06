@@ -32,6 +32,8 @@ pnpm lint && pnpm typecheck && pnpm test:int && pnpm build
 4. Add the sample value to `src/endpoints/seed/content.ts` so `pnpm seed` stays complete.
 5. Run `pnpm migrate:create add-<field>`, then `pnpm migrate`, and commit the code, types and
    migration together.
+6. If editors will use the field, describe it in the editor guide (`public/payload-guide/index.html`,
+   see [Editor guide](#editor-guide)).
 
 ## Add a new page section
 
@@ -50,6 +52,8 @@ pnpm lint && pnpm typecheck && pnpm test:int && pnpm build
    `navCandidates` if it belongs in the header menu.
 7. **Seed:** add sample content to the seed.
 8. **Finish:** types, migration, an e2e assertion in `tests/e2e/frontend.e2e.spec.ts`.
+9. **Editor guide:** add the section to the site map and section chapters of
+   `public/payload-guide/index.html`.
 
 ## Add a new collection
 
@@ -122,6 +126,14 @@ upload.
   - The graphic tiles are rendered locally with sharp and the Dana font (`graphicTile.ts`).
   - Text rendering may print a harmless `Fontconfig error` on macOS.
 - The hero portrait comes from `src/endpoints/seed/assets/hero-cutout.png`.
+
+## Editor guide
+
+The Persian onboarding guide for content editors is one static page,
+`public/payload-guide/index.html`, served at `/payload-guide` (a rewrite in `next.config.ts`) and
+linked from the admin dashboard (`BeforeDashboard`). It quotes admin labels and Payload's Persian button names, so
+update it whenever a label, tab or collection changes. It has no build step: inline CSS, the Dana
+font copied next to it, and a light print layout for the browser's "Save as PDF".
 
 ## Tests
 
