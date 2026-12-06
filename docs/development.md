@@ -11,9 +11,10 @@ pnpm dev
 - Site: <http://localhost:3000>
 - Admin: <http://localhost:3000/admin>
 - Content edits revalidate the page immediately; refresh to see them.
-- In development Payload pushes schema changes straight to the database (Drizzle "push"). If it
-  asks about data loss after you rename a field, either accept, which is fine for local data, or
-  drop and recreate the local database, migrate and seed again.
+- The local database is the Neon `dev` branch, a copy of production
+  ([local development](local-development.md)).
+- Schema push is off: after a schema change run `pnpm migrate:create <name>` and `pnpm migrate`
+  before the dev server can use the new fields.
 
 Before you push:
 
@@ -29,7 +30,8 @@ pnpm lint && pnpm typecheck && pnpm test:int && pnpm build
 3. Render it in the section component (`src/components/sections/<Section>/index.tsx`). It must
    work when the field is empty.
 4. Add the sample value to `src/endpoints/seed/content.ts` so `pnpm seed` stays complete.
-5. Run `pnpm migrate:create add-<field>` and commit the code, types and migration together.
+5. Run `pnpm migrate:create add-<field>`, then `pnpm migrate`, and commit the code, types and
+   migration together.
 
 ## Add a new page section
 
@@ -76,7 +78,7 @@ Then:
 
 1. Register the collection in `payload.config.ts`.
 2. Add it to `COLLECTIONS_TO_RESET` in the seed.
-3. Run `pnpm generate:types` and `pnpm migrate:create add-awards`.
+3. Run `pnpm generate:types`, `pnpm migrate:create add-awards` and `pnpm migrate`.
 
 For a clickable item, add `clickActionField({ defaultType: 'link' })` and a required `cover`
 upload.
@@ -108,6 +110,9 @@ upload.
 
 - `pnpm seed`, or the dashboard button, **deletes all portfolio collections and media** and loads
   the v5 sample content. Never run it against production data you want to keep.
+- It refuses to run where a Blob token is set outside production (locally with the shared token,
+  on previews): deleting the media there would delete production's files. Seed the offline Docker
+  database instead ([local development](local-development.md#offline-docker-postgres)).
 - `src/endpoints/seed/content.ts` holds all sample texts and items:
   - `INSTAGRAM_URL` is the link target for the sample reels.
   - `SAMPLE_VIDEO_URL` is a short CC0 clip used by the sample "file" videos until the real files

@@ -2,7 +2,9 @@ build
 dist / media
 node_modules
 .DS_Store
-.env
+# Env files hold secrets (`vercel env pull` writes .env.local and re-adds `.env*` if it is missing).
+.env*
+!.env.example
 .next
 next-env.d.ts
 .vercel
