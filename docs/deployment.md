@@ -34,8 +34,10 @@ The app deploys as one Vercel project: the site, the admin and the API together.
 
 ## Notes
 
-- **Preview deployments** share the Production database unless you give Preview its own Neon
-  branch. Neon can create a branch per preview; enable that if previews will test migrations.
+- **Preview deployments** share the production database for now; a Neon branch per preview
+  (deleted by a GitHub workflow when the PR closes) waits on a Vercel fix. Previews share the
+  production Blob store. Local development uses the `dev` branch. See
+  [local development](local-development.md).
 - **Videos:** upload video files to the same Blob store from the Vercel dashboard and paste their
   URL into an item's click action. See
   [content-model.md](content-model.md#hosting-a-video-on-vercel-blob).

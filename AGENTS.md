@@ -9,6 +9,7 @@ Read before changing code:
 - [docs/content-model.md](docs/content-model.md): collections, globals, click actions
 - [docs/conventions.md](docs/conventions.md): naming, React, styling, Payload and git rules (binding)
 - [docs/development.md](docs/development.md): recipes for new fields, sections and collections; migrations; tests
+- [docs/local-development.md](docs/local-development.md): the `dev` database branch, preview branches, Blob locally
 
 ## Commands
 
@@ -19,7 +20,9 @@ pnpm dev                 # http://localhost:3000, admin at /admin
 pnpm lint && pnpm typecheck && pnpm test:int && pnpm build   # must all pass before you finish
 pnpm generate:types      # after any schema change
 pnpm migrate:create <n>  # after any schema change; commit the migration
+pnpm migrate             # then run it locally: schema push is off
 pnpm seed                # DESTRUCTIVE: replaces all portfolio content with v5 sample content
+                         # (refuses with a Blob token outside production: shared store)
 ```
 
 ## Rules

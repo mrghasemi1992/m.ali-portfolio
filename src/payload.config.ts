@@ -17,9 +17,14 @@ import { Users } from './collections/Users'
 import { Videos } from './collections/Videos'
 import { HomePage } from './globals/HomePage'
 import { SiteSettings } from './globals/SiteSettings'
+import { getLocalDatabaseProblem } from './lib/localDatabaseGuard'
 import { getServerSideURL } from './lib/url'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
+
+// Local development and the Payload CLI must never run on the production database.
+const localDatabaseProblem = getLocalDatabaseProblem(process.env)
+if (localDatabaseProblem) throw new Error(localDatabaseProblem)
 
 export default buildConfig({
   admin: {
@@ -43,6 +48,9 @@ export default buildConfig({
   db: vercelPostgresAdapter({
     // Connection strings pointing at localhost automatically use a plain `pg` pool.
     pool: { connectionString: process.env.POSTGRES_URL || '' },
+    // The schema changes only through migrations, never by `next dev` pushing it, so a database
+    // reached by mistake (production) is never altered and the dev branch follows production.
+    push: false,
   }),
   cors: [getServerSideURL()].filter(Boolean),
   plugins: [

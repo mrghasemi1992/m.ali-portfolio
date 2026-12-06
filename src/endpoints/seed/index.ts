@@ -5,6 +5,7 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 
 import { revalidateSite } from '@/hooks/revalidateSite'
+import { getSeedBlockReason } from '@/lib/seedGuard'
 
 import * as content from './content'
 import { renderGraphicTile } from './graphicTile'
@@ -35,6 +36,9 @@ interface SeedArgs {
  * Run it from the admin dashboard button or with `pnpm seed`.
  */
 export const seed = async ({ payload, req }: SeedArgs): Promise<void> => {
+  const blockReason = getSeedBlockReason(process.env)
+  if (blockReason) throw new Error(blockReason)
+
   // Revalidating after every single write would be wasteful; we revalidate once at the end.
   req.context.disableRevalidate = true
   const log = (message: string) => payload.logger.info(`[seed] ${message}`)
