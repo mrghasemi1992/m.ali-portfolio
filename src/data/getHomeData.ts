@@ -3,6 +3,7 @@ import { unstable_cache } from 'next/cache'
 import { getPayload } from 'payload'
 
 import { SITE_CACHE_TAG } from '@/lib/cache'
+import { migrations } from '@/migrations'
 
 /**
  * Loads everything the single-page site renders in one go.
@@ -63,4 +64,8 @@ const loadHomeData = async () => {
 
 export type HomeData = Awaited<ReturnType<typeof loadHomeData>>
 
-export const getHomeData = unstable_cache(loadHomeData, ['home-data'], { tags: [SITE_CACHE_TAG] })
+// Migrations change the database without running the Payload hooks, and the cache outlives a
+// deployment, so the latest migration is part of the key: data of an older schema is never reused.
+export const getHomeData = unstable_cache(loadHomeData, ['home-data', migrations.at(-1)!.name], {
+  tags: [SITE_CACHE_TAG],
+})

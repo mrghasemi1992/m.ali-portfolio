@@ -119,7 +119,7 @@ upload.
   database instead ([local development](local-development.md#offline-docker-postgres)).
 - `src/endpoints/seed/content.ts` holds all sample texts and items:
   - `INSTAGRAM_URL` is the link target for the sample reels.
-  - `SAMPLE_VIDEO_URL` is a short CC0 clip used by the sample "file" videos until the real files
+  - `SAMPLE_VIDEO_URL` is a short CC0 clip used by the sample video files until the real files
     are on Vercel Blob.
 - Images:
   - Placeholder photos are downloaded from picsum.photos, so the seed needs internet.

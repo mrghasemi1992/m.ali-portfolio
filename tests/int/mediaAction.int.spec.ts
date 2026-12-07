@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
-import { getPlatformLabel, getYouTubeId, resolveMediaAction } from '@/lib/mediaAction'
+import {
+  getPlatformLabel,
+  getVideoSource,
+  getYouTubeId,
+  resolveMediaAction,
+} from '@/lib/mediaAction'
 
 describe('getYouTubeId', () => {
   it.each([
@@ -37,6 +42,27 @@ describe('getPlatformLabel', () => {
   })
 })
 
+describe('getVideoSource', () => {
+  it.each([
+    'https://example.com/clip.mp4',
+    'https://example.com/clip.WEBM',
+    'https://example.com/clip.mov?download=1',
+    'https://example.com/clip.m4v',
+  ])('plays %s as a file', (url) => {
+    expect(getVideoSource(url)).toEqual({ type: 'file', src: url })
+  })
+
+  it.each([
+    'https://www.aparat.com/v/abc',
+    'https://www.instagram.com/reel/abc/',
+    'https://www.youtube.com/@channel',
+    'https://example.com/?file=clip.mp4',
+    'ftp://example.com/clip.mp4',
+  ])('cannot play %s', (url) => {
+    expect(getVideoSource(url)).toBeNull()
+  })
+})
+
 describe('resolveMediaAction', () => {
   it('turns a link into an external link with its platform', () => {
     expect(resolveMediaAction({ type: 'link', url: 'https://www.instagram.com/p/abc/' })).toEqual({
@@ -47,7 +73,7 @@ describe('resolveMediaAction', () => {
   })
 
   it('turns a YouTube URL into an in-site video', () => {
-    expect(resolveMediaAction({ type: 'youtube', url: 'https://youtu.be/dQw4w9WgXcQ' })).toEqual({
+    expect(resolveMediaAction({ type: 'video', url: 'https://youtu.be/dQw4w9WgXcQ' })).toEqual({
       kind: 'video',
       source: { type: 'youtube', videoId: 'dQw4w9WgXcQ' },
     })
@@ -55,7 +81,7 @@ describe('resolveMediaAction', () => {
 
   it('turns a file URL into an in-site video', () => {
     const url = 'https://abc.public.blob.vercel-storage.com/teaser.mp4'
-    expect(resolveMediaAction({ type: 'file', url })).toEqual({
+    expect(resolveMediaAction({ type: 'video', url })).toEqual({
       kind: 'video',
       source: { type: 'file', src: url },
     })
@@ -64,7 +90,7 @@ describe('resolveMediaAction', () => {
   it('returns null for missing or invalid data', () => {
     expect(resolveMediaAction(null)).toBeNull()
     expect(resolveMediaAction({ type: 'link', url: '' })).toBeNull()
-    expect(resolveMediaAction({ type: 'youtube', url: 'https://example.com' })).toBeNull()
-    expect(resolveMediaAction({ type: 'file', url: 'teaser.mp4' })).toBeNull()
+    expect(resolveMediaAction({ type: 'video', url: 'https://example.com' })).toBeNull()
+    expect(resolveMediaAction({ type: 'video', url: 'teaser.mp4' })).toBeNull()
   })
 })
