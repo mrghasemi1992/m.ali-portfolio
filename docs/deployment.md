@@ -7,8 +7,9 @@ The app deploys as one Vercel project: the site, the admin and the API together.
 1. **Import the Git repository** into Vercel. The framework preset is Next.js.
 2. **Build command:** `pnpm ci`. It runs `payload migrate` and then `pnpm build`, so the database
    schema always matches the deployed code.
-3. **Database:** in the Storage tab, add the **Neon** (Postgres) integration. It sets
-   `POSTGRES_URL`.
+3. **Database:** in the Storage tab, add the **Neon** (Postgres) integration for Production and
+   Preview, with a database branch for each preview and the prefix `POSTGRES`, so it sets
+   `POSTGRES_URL` ([how it is set up](local-development.md#how-it-is-set-up-once-per-project)).
 4. **Blob storage:** in the Storage tab, create a **Blob** store and connect it to the project.
    This sets `BLOB_READ_WRITE_TOKEN`. Media uploads go straight from the browser to Blob, so large
    files never pass through a serverless function.
@@ -34,10 +35,9 @@ The app deploys as one Vercel project: the site, the admin and the API together.
 
 ## Notes
 
-- **Preview deployments** share the production database for now; a Neon branch per preview
-  (deleted by a GitHub workflow when the PR closes) waits on a Vercel fix. Previews share the
-  production Blob store. Local development uses the `dev` branch. See
-  [local development](local-development.md).
+- **Preview deployments** get their own copy of the production database, deleted by a GitHub
+  workflow when the PR closes. They share the production Blob store. Local development uses the
+  `dev` branch. See [local development](local-development.md).
 - **Videos:** upload video files to the same Blob store from the Vercel dashboard and paste their
   URL into an item's click action. See
   [content-model.md](content-model.md#hosting-a-video-on-vercel-blob).
