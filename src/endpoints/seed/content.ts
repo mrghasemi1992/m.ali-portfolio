@@ -195,35 +195,35 @@ export const videos: Array<{
   client: string
   duration: string
   seed: string
-  action: { type: 'link' | 'youtube' | 'file'; url: string }
+  action: { type: 'link' | 'video'; url: string }
 }> = [
   {
     title: 'تیزر نمایشگاه آسیاچمن',
     client: 'کرمان‌موکت',
     duration: '۱:۲۴',
     seed: 'expo-teaser4',
-    action: { type: 'file', url: SAMPLE_VIDEO_URL },
+    action: { type: 'video', url: SAMPLE_VIDEO_URL },
   },
   {
     title: 'پادکست تصویری، فصل اول',
     client: 'رسانه تصویری آوش',
     duration: '۱۲:۰۸',
     seed: 'studio-pod6',
-    action: { type: 'file', url: SAMPLE_VIDEO_URL },
+    action: { type: 'video', url: SAMPLE_VIDEO_URL },
   },
   {
     title: 'معرفی خط تولید',
     client: 'کرمان‌موکت',
     duration: '۲:۴۰',
     seed: 'factory-line26',
-    action: { type: 'file', url: SAMPLE_VIDEO_URL },
+    action: { type: 'video', url: SAMPLE_VIDEO_URL },
   },
   {
     title: 'گزارش تصویری کویر مرنجاب',
     client: 'پیج شخصی',
     duration: '۴:۱۵',
     seed: 'desert-reel3',
-    action: { type: 'file', url: SAMPLE_VIDEO_URL },
+    action: { type: 'video', url: SAMPLE_VIDEO_URL },
   },
   {
     title: 'تیزر افتتاحیه‌ی شعبه',

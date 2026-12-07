@@ -6,7 +6,7 @@
  * that plays inside the site's own player.
  */
 
-export type ClickActionType = 'link' | 'youtube' | 'file'
+export type ClickActionType = 'link' | 'video'
 
 export interface StoredClickAction {
   type?: ClickActionType | null
@@ -52,6 +52,22 @@ export const isHttpUrl = (input: string): boolean => {
   }
 }
 
+const VIDEO_FILE_PATH = /\.(mp4|webm|mov|m4v)$/i
+
+/**
+ * What the site's player can play for this address: a YouTube video or a direct video file.
+ * `null` for anything else, e.g. the web page of a video on another platform.
+ */
+export const getVideoSource = (input: string): VideoSource | null => {
+  const url = input.trim()
+  const videoId = getYouTubeId(url)
+  if (videoId) return { type: 'youtube', videoId }
+
+  return isHttpUrl(url) && VIDEO_FILE_PATH.test(new URL(url).pathname)
+    ? { type: 'file', src: url }
+    : null
+}
+
 const PLATFORMS: Array<[RegExp, string]> = [
   [/(^|\.)instagram\.com$/, 'Instagram'],
   [/(^|\.)(youtube\.com|youtu\.be)$/, 'YouTube'],
@@ -79,15 +95,10 @@ export const resolveMediaAction = (
   const url = action?.url?.trim()
   if (!url) return null
 
-  switch (action?.type) {
-    case 'youtube': {
-      const videoId = getYouTubeId(url)
-      return videoId ? { kind: 'video', source: { type: 'youtube', videoId } } : null
-    }
-    case 'file':
-      return isHttpUrl(url) ? { kind: 'video', source: { type: 'file', src: url } } : null
-    case 'link':
-    default:
-      return isHttpUrl(url) ? { kind: 'link', href: url, platform: getPlatformLabel(url) } : null
+  if (action?.type === 'video') {
+    const source = getVideoSource(url)
+    return source ? { kind: 'video', source } : null
   }
+
+  return isHttpUrl(url) ? { kind: 'link', href: url, platform: getPlatformLabel(url) } : null
 }

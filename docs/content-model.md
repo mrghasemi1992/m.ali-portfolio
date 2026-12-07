@@ -55,7 +55,7 @@ that order (`sort: '_order'`). The one exception is personal reels, which are so
 | ------------------ | ------------------ | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
 | `partners`         | همکاری‌ها و بازنشر | `name` (required), `logo`, `monochrome` (default on), `url`                                                                  | Partners marquee                         |
 | `reels`            | ریلزها             | `title`, `placement` (`personal` / `brand`), `brand` (brand only), `views`, `duration`, `cover`, `action`                    | Instagram rail, or Brand reels grid      |
-| `videos`           | تیزرها و ویدیوها   | `title`, `client`, `duration`, `cover`, `action` (default `file`)                                                            | Videos grid (the first item is featured) |
+| `videos`           | تیزرها و ویدیوها   | `title`, `client`, `duration`, `cover`, `action` (default `video`)                                                           | Videos grid (the first item is featured) |
 | `graphics`         | کارهای گرافیکی     | `title`, `image`, `type` (poster, label, cover, packaging, post-template, identity, other), `client`, `tools`, `description` | Graphics masonry and lightbox            |
 | `photos`           | عکس‌های خبری       | `title`, `image`, `category` (relationship to photo-categories), `outlet`, `year`, `caption`                                 | Photojournalism gallery                  |
 | `photo-categories` | موضوع‌های عکس      | `title` (unique)                                                                                                             | Filter chips                             |
@@ -84,18 +84,21 @@ Notes:
 | `action.type` | `action.url` example                                                | What a visitor gets                                                                            |
 | ------------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `link`        | `https://www.instagram.com/reel/…`                                  | Opens in a new tab. The label names the platform, e.g. «رفتن به اینستاگرام» (go to Instagram). |
-| `youtube`     | `https://youtu.be/ID`, `/watch?v=`, `/shorts/`, `/embed/`, `/live/` | Plays in the site's own player (youtube-nocookie).                                             |
-| `file`        | `https://….public.blob.vercel-storage.com/x.mp4`                    | Plays in the site's own player (`<video>`).                                                    |
+| `video`       | `https://youtu.be/ID`, `/watch?v=`, `/shorts/`, `/embed/`, `/live/` | Plays in the site's own player (youtube-nocookie).                                             |
+| `video`       | `https://….public.blob.vercel-storage.com/x.mp4`                    | Plays in the site's own player (`<video>`).                                                    |
 
-- **Admin validation** (`validateUrl`): a YouTube URL must contain a valid 11-character video id.
-  Every other type must be an `http(s)` URL.
+- **Source detection** (`getVideoSource`): the address decides how a video plays. It is either a
+  YouTube URL with a valid 11-character video id, or a direct file whose path ends in `.mp4`,
+  `.webm`, `.mov` or `.m4v`.
+- **Admin validation** (`validateUrl`): a video must pass `getVideoSource`; a link must be an
+  `http(s)` URL.
 - **Rendering:**
   1. `resolveMediaAction()` in `src/lib/mediaAction.ts` turns the stored value into
      `{ kind: 'link', href, platform } | { kind: 'video', source } | null`.
   2. `<MediaActionTrigger>` renders that result.
   3. An invalid or empty action renders the card as a plain, non-clickable element.
 - **Defaults:** reels start as `link`, because viral reels point to Instagram. Videos start as
-  `file`, because teasers play in the site's player.
+  `video`, because teasers play in the site's player.
 - **Preview image:** every clickable item has a required cover image (`cover`). It is the card
   image, and the player shows it while the video loads.
 
@@ -104,7 +107,7 @@ Notes:
 1. In the Vercel dashboard, open the project's Storage tab and upload the file to the Blob store.
    Prefer MP4 (H.264/AAC) for compatibility, at 1080p or lower, compressed for the web.
 2. Copy the public URL, ending in `.public.blob.vercel-storage.com/…mp4`.
-3. In the admin, set the item's click action to «فایل ویدیو» (file video) and paste the URL.
+3. In the admin, set the item's click action to «ویدیو» (video) and paste the URL.
 
 ## Highlighted words in headings
 

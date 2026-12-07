@@ -43,6 +43,6 @@ export const Videos: CollectionConfig = {
       required: true,
       admin: { description: 'نسبت افقی ۱۶:۹.' },
     },
-    clickActionField({ defaultType: 'file' }),
+    clickActionField({ defaultType: 'video' }),
   ],
 }

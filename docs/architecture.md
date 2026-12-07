@@ -65,6 +65,8 @@ Editor  ──> /admin ──> Payload ──> afterChange/afterDelete hooks ─
   `revalidateSiteAfterGlobalChange`. On save or delete they call
   `revalidateTag('site', { expire: 0 })`, so the next request renders fresh content. There is no
   time-based revalidation and no manual purge step.
+- Migrations don't run those hooks, and the data cache outlives a deployment. The cache key
+  therefore includes the latest migration's name, so a schema change starts from fresh data.
 - Bulk writes (the seed) set `req.context.disableRevalidate = true` and revalidate once at the end.
 
 ## Rendering model
@@ -103,7 +105,7 @@ Editor  ──> /admin ──> Payload ──> afterChange/afterDelete hooks ─
   `usePlayVideo()`.
 - `MediaActionTrigger` turns a stored click action into the right element:
   - `<a target="_blank">` for links
-  - `<button>` that opens the player for YouTube or file videos
+  - `<button>` that opens the player for videos (YouTube or a file)
   - a plain `<div>` when there is no action
 - YouTube is embedded from `youtube-nocookie.com` with autoplay. Files play in
   `<video controls autoPlay playsInline>`.
