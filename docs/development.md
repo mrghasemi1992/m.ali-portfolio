@@ -139,7 +139,7 @@ font copied next to it, and a light print layout for the browser's "Save as PDF"
 
 | Command         | What                                                                                                                                                                                                |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm test:int` | Vitest unit tests in `tests/int/` for pure helpers (`lib/mediaAction`, `lib/format`). Fast, no DB.                                                                                                  |
+| `pnpm test:int` | Vitest unit tests in `tests/int/` for pure helpers: media actions, number formatting, contact links and the local-database and seed guards. Fast, no DB.                                            |
 | `pnpm test:e2e` | Playwright tests in `tests/e2e/` against the dev server (started automatically, or reused if one is running) with seeded content: sections render, the player opens and closes, the lightbox works. |
 
 Put new logic in `src/lib` as a pure function and unit-test it there. Use e2e only for

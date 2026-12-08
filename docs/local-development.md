@@ -41,7 +41,7 @@ read `.env.local`, so they use the `dev` branch too.
 
 **Images:** the copied content's images live on the production Blob store, and its token is
 Sensitive on Vercel, so `vercel env pull` can't fetch it. Copy it from the Blob store's page in
-Vercel (**Storage**, the store, **.env.local** tab) into `.env.development.local` too:
+Vercel (**Storage**, the store, **.env.local** tab) into `.env.development.local`:
 
 ```bash
 BLOB_READ_WRITE_TOKEN="vercel_blob_rw_…"

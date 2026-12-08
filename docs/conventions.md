@@ -12,7 +12,8 @@ Follow these everywhere. When existing code and this file disagree, fix one of t
   - validation messages
 - Use the Persian letters «ی» and «ک», never the Arabic «ي» and «ك». Use a zero-width non-joiner
   (`‌`) where Persian needs one (`می‌شود`, `صفحه‌ی`).
-- Digits shown on the site go through `toPersianDigits()`, or `formatViews()` for counts.
+- Numbers the code formats (number fields) go through `toPersianDigits()`, or `formatViews()` for
+  view counts. Text fields (durations, years, follower counts) are shown as the editor typed them.
 
 ## Files and naming
 
@@ -28,8 +29,9 @@ Follow these everywhere. When existing code and this file disagree, fix one of t
 | Constants                    | `SCREAMING_SNAKE_CASE` objects in `src/constants/`                                                                         |
 | Types                        | `PascalCase`; `interface` for props and objects, `type` for unions                                                         |
 
-- Use named exports only. The exceptions are Next route files (`page.tsx`, `layout.tsx`,
-  `route.ts`), which need default exports.
+- Use named exports only. The exceptions are files a framework loads by default export: Next route
+  files (`page.tsx`, `layout.tsx`, `not-found.tsx`), `payload.config.ts` and admin components
+  registered in it (`BeforeDashboard`).
 - Import with the `@/` alias for anything outside the current folder; use relative paths for
   siblings.
 - Import order:

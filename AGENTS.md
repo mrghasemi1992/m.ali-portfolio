@@ -10,6 +10,7 @@ Read before changing code:
 - [docs/conventions.md](docs/conventions.md): naming, React, styling, Payload and git rules (binding)
 - [docs/development.md](docs/development.md): recipes for new fields, sections and collections; migrations; tests
 - [docs/local-development.md](docs/local-development.md): the `dev` database branch, preview branches, Blob locally
+- [docs/deployment.md](docs/deployment.md): Vercel setup (Neon, Blob, environment variables)
 
 ## Commands
 

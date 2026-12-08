@@ -33,8 +33,7 @@ vercel link
 vercel env pull .env.local
 ```
 
-Then put the Neon `dev` branch's `POSTGRES_URL` in `.env.development.local` (the pull still
-writes production's; a guard refuses to start without the override):
+The pull fetches the **Development** variables, whose `POSTGRES_URL` is the Neon `dev` branch.
 
 ```bash
 pnpm dev
@@ -42,7 +41,7 @@ pnpm dev
 
 The site is at `http://localhost:3000` and the admin at `http://localhost:3000/admin`. Local
 development runs on the Neon `dev` branch, a copy of production, never on production itself. To
-see the copied images, put the Blob token in `.env.development.local` too. Details, and an offline
+see the copied images, put the Blob token in `.env.development.local`. Details, and an offline
 Docker setup with sample content: [local development](docs/local-development.md).
 
 ## Common commands

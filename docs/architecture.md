@@ -14,6 +14,7 @@ managed in Payload CMS. Payload runs inside the same Next.js app, so there is on
 | Styling   | Global tokens/primitives in `globals.css` + one CSS Module per component      |
 | Font      | Dana (variable): `next/font/local` on the site, `@font-face` in the admin     |
 | Tests     | Vitest (unit, `tests/int`), Playwright (e2e, `tests/e2e`)                     |
+| Analytics | Vercel Web Analytics (`<Analytics />` in the frontend layout)                 |
 
 Next 16 differs from older versions. Before touching Next APIs, read the matching guide in
 `node_modules/next/dist/docs/`.
@@ -77,7 +78,8 @@ Editor  ──> /admin ──> Payload ──> afterChange/afterDelete hooks ─
   - `SiteHeader`: scroll-spy and mobile drawer
   - `HeroStage`: entrance and pointer parallax
   - `Rail`: horizontal scroller buttons
-  - `GraphicsGallery`, `PhotoGallery`: filtering and the lightbox
+  - `GraphicsGallery`, `PhotoGallery`: the clickable grids (photos also filter by category)
+  - `Lightbox`: the large image view both galleries open
   - `CountUp`, `RevealObserver`: scroll effects
   - `VideoPlayerProvider`, `MediaActionTrigger`: the player
 - Modals (video player, lightbox, mobile drawer) are native `<dialog>` elements. They get focus
