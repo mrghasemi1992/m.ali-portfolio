@@ -23,7 +23,9 @@ The app deploys as one Vercel project: the site, the admin and the API together.
    | `POSTGRES_URL`           | Set by Neon                                                |
    | `BLOB_READ_WRITE_TOKEN`  | Set by Blob                                                |
 
-6. **Deploy.** Open `/admin`, create the first user, then either enter the real content or click
+6. **Analytics:** enable **Web Analytics** in the project's Analytics tab. The site already
+   renders `<Analytics />`.
+7. **Deploy.** Open `/admin`, create the first user, then either enter the real content or click
    the seed button once to start from the sample content.
 
 ## Every deploy

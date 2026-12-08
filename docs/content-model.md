@@ -46,6 +46,8 @@ The footer shows each link's value under its label, derived from `url` by `toCon
 (`src/lib/contactLink.ts`): `@handle` for Instagram, Telegram and YouTube profiles, the number for
 phone and WhatsApp (`wa.me/…`), the bare address for email, and host plus path for everything else.
 
+The header's small-screen menu also shows `hero.primaryCta` as a button.
+
 ## Collections
 
 All portfolio collections are `orderable`: editors drag rows in the list view, and the site keeps
@@ -59,7 +61,7 @@ that order (`sort: '_order'`). The one exception is personal reels, which are so
 | `graphics`         | کارهای گرافیکی     | `title`, `image`, `type` (poster, label, cover, packaging, post-template, identity, other), `client`, `tools`, `description` | Graphics masonry and lightbox            |
 | `photos`           | عکس‌های خبری       | `title`, `image`, `category` (relationship to photo-categories), `outlet`, `year`, `caption`                                 | Photojournalism gallery                  |
 | `photo-categories` | موضوع‌های عکس      | `title` (unique)                                                                                                             | Filter chips                             |
-| `media`            | رسانه‌ها           | `alt`, `blurDataUrl` (generated, hidden), `focalPoint`; image sizes `thumbnail` and `og`                                     | Every image                              |
+| `media`            | رسانه‌ها           | `alt`, `blurDataUrl` (generated, hidden), `focalPoint`; folders; image sizes `thumbnail` and `og`                            | Every image                              |
 | `users`            | کاربران            | Payload auth                                                                                                                 | Admin only                               |
 
 Notes:
@@ -67,7 +69,8 @@ Notes:
 - **Partners:** a partner without a logo is shown as its name in text. With `monochrome` on, the
   logo is drawn in solid white so every logo matches the dark design. Turn it off for a logo
   that only works in colour. Transparent PNG or SVG logos work best.
-- **Reels:** the personal reels' order comes from `views`. The first (most viewed) one gets the
+- **Reels:** `duration` is stored but the site doesn't show it (only videos show theirs).
+  The personal reels' order comes from `views`. The first (most viewed) one gets the
   "پربازدیدترین" (most viewed) badge.
 - **Graphics:** the list of types lives in `src/collections/Graphics/types.ts`. That file has no
   Payload imports, so client components can import it too.

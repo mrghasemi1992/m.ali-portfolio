@@ -22,7 +22,7 @@ const hostOf = (url: string): string | null => {
  * Postgres, never production. Two signs that it is production:
  * - `VERCEL_ENV=production`: `.env.local` was pulled from the Production environment.
  * - `POSTGRES_URL` is on the same host as the Neon integration's own variables (`POSTGRES_HOST`,
- *   `PGHOST`): the integration's database, which is production's, with no `dev` override.
+ *   `PGHOST`): the integration's database, not the `dev` branch's.
  *
  * Production builds and servers (`NODE_ENV=production`, on Vercel or `pnpm build` locally) are not
  * checked. See docs/local-development.md.
@@ -41,8 +41,9 @@ export const getLocalDatabaseProblem = (env: LocalEnv): string | null => {
   const integrationHosts = [env.POSTGRES_HOST, env.PGHOST, env.PGHOST_UNPOOLED].filter(Boolean)
   if (host && integrationHosts.includes(host)) {
     return (
-      "POSTGRES_URL is the Neon integration's database (production). Set POSTGRES_URL to the " +
-      'Neon `dev` branch in .env.development.local, see docs/local-development.md.'
+      "POSTGRES_URL is the Neon integration's database, not the `dev` branch. Remove any " +
+      'POSTGRES_URL from .env.development.local and run `vercel env pull .env.local`, see ' +
+      'docs/local-development.md.'
     )
   }
 
