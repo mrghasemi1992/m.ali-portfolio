@@ -26,6 +26,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <link href="/favicon.ico" rel="icon" sizes="32x32" />
         <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+        <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
         {/* Without JavaScript, reveal-on-scroll content must still be visible. */}
         <noscript>
           <style>
