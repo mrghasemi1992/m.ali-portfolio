@@ -8,7 +8,7 @@ const SITE_URL =
 module.exports = {
   siteUrl: SITE_URL,
   generateRobotsTxt: true,
-  exclude: ['/admin', '/admin/*', '/next/*'],
+  exclude: ['/admin', '/admin/*', '/next/*', '/share-card.png'],
   robotsTxtOptions: {
     policies: [{ userAgent: '*', disallow: ['/admin', '/next/'] }],
   },

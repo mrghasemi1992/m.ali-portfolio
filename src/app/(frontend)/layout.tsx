@@ -10,6 +10,7 @@ import { resolveMedia } from '@/lib/media'
 import { getServerSideURL } from '@/lib/url'
 
 import './globals.css'
+import { SHARE_CARD_SIZE } from './share-card.png/render'
 
 const dana = localFont({
   src: './fonts/dana-variable.woff2',
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <link href="/favicon.ico" rel="icon" sizes="32x32" />
         <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+        <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
         {/* Without JavaScript, reveal-on-scroll content must still be visible. */}
         <noscript>
           <style>
@@ -48,9 +50,14 @@ export const viewport: Viewport = {
 export async function generateMetadata(): Promise<Metadata> {
   const { settings } = await getHomeData()
   const { identity, seo } = settings
-  const title = seo?.title || [identity?.fullName, identity?.role].filter(Boolean).join(' · ')
+  const title = seo?.title || [identity?.fullName, identity?.role].filter(Boolean).join(' | ')
   const image = resolveMedia(seo?.image)
-  const ogImage = image?.sizes?.og?.url ?? image?.url
+  // The query string changes with the text, so apps that cache by URL fetch the new card.
+  const cardVersion = new URLSearchParams({
+    name: identity?.fullName ?? '',
+    role: identity?.role ?? '',
+  })
+  const ogImage = image?.sizes?.og?.url ?? image?.url ?? `/share-card.png?${cardVersion}`
 
   return {
     metadataBase: new URL(getServerSideURL()),
@@ -62,7 +69,7 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: identity?.fullName ?? undefined,
       title,
       description: seo?.description ?? undefined,
-      images: ogImage ? [{ url: ogImage, width: 1200, height: 630 }] : undefined,
+      images: [{ url: ogImage, ...SHARE_CARD_SIZE, alt: title }],
     },
     twitter: { card: 'summary_large_image' },
   }

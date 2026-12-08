@@ -857,7 +857,7 @@ export interface SiteSetting {
     fullName: string;
     shortName: string;
     /**
-     * کنار لوگو و در عنوان صفحه نمایش داده می‌شود.
+     * کنار لوگو، در عنوان صفحه و روی کارت اشتراک‌گذاری نمایش داده می‌شود.
      */
     role: string;
   };
@@ -877,12 +877,12 @@ export interface SiteSetting {
   };
   seo?: {
     /**
-     * خالی بماند: «نام کامل · عنوان شغلی».
+     * خالی بماند: «نام کامل | عنوان شغلی».
      */
     title?: string | null;
     description?: string | null;
     /**
-     * ابعاد پیشنهادی ۱۲۰۰×۶۳۰.
+     * خالی بماند: کارتی با نام کامل و عنوان شغلی ساخته می‌شود. ابعاد پیشنهادی ۱۲۰۰×۶۳۰.
      */
     image?: (number | null) | Media;
   };

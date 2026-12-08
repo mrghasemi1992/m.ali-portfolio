@@ -57,7 +57,9 @@ export const SiteSettings: GlobalConfig = {
               type: 'text',
               label: 'عنوان شغلی',
               required: true,
-              admin: { description: 'کنار لوگو و در عنوان صفحه نمایش داده می‌شود.' },
+              admin: {
+                description: 'کنار لوگو، در عنوان صفحه و روی کارت اشتراک‌گذاری نمایش داده می‌شود.',
+              },
             },
           ],
         },
@@ -116,7 +118,7 @@ export const SiteSettings: GlobalConfig = {
               name: 'title',
               type: 'text',
               label: 'عنوان صفحه (title)',
-              admin: { description: 'خالی بماند: «نام کامل · عنوان شغلی».' },
+              admin: { description: 'خالی بماند: «نام کامل | عنوان شغلی».' },
             },
             { name: 'description', type: 'textarea', label: 'توضیح (meta description)' },
             {
@@ -124,7 +126,10 @@ export const SiteSettings: GlobalConfig = {
               type: 'upload',
               relationTo: 'media',
               label: 'تصویر اشتراک‌گذاری (Open Graph)',
-              admin: { description: 'ابعاد پیشنهادی ۱۲۰۰×۶۳۰.' },
+              admin: {
+                description:
+                  'خالی بماند: کارتی با نام کامل و عنوان شغلی ساخته می‌شود. ابعاد پیشنهادی ۱۲۰۰×۶۳۰.',
+              },
             },
           ],
         },

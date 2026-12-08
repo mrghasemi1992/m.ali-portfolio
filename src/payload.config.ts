@@ -30,7 +30,14 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
-    meta: { titleSuffix: ' · پنل مدیریت' },
+    meta: {
+      titleSuffix: ' · پنل مدیریت',
+      icons: [
+        { rel: 'icon', url: '/favicon.ico', sizes: '32x32' },
+        { rel: 'icon', url: '/favicon.svg', type: 'image/svg+xml' },
+        { rel: 'apple-touch-icon', url: '/apple-touch-icon.png' },
+      ],
+    },
     components: {
       beforeDashboard: ['@/components/admin/BeforeDashboard'],
     },

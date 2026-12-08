@@ -39,6 +39,9 @@ Each section of the page is a named tab, so its data is `home.<tab>`.
 | `contact`  | `title`, `links[] {type, label, url}`; `type` picks the icon: instagram, telegram, whatsapp, email, phone, linkedin, youtube, website |
 | `seo`      | `title`, `description`, `image` (Open Graph); read by `generateMetadata` in the frontend layout                                       |
 
+Without `seo.image`, the share preview is a generated card with `identity.fullName` and
+`identity.role` (`/share-card.png`).
+
 Email and phone links may be entered as a plain address or number. The footer adds `mailto:` or
 `tel:` itself.
 
