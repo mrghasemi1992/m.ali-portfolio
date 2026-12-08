@@ -45,7 +45,7 @@ export const siteSettings: Pick<SiteSetting, 'identity' | 'contact' | 'seo'> = {
     ],
   },
   seo: {
-    title: 'محمدعلی قاسمی · Visual Content Creator',
+    title: 'محمدعلی قاسمی | Visual Content Creator',
     description:
       'تولیدکننده‌ی محتوا، تدوینگر و مدیر شبکه‌های اجتماعی؛ هفت سال عکاس خبری. نمونه‌کار ریلز، تیزر، گرافیک و عکاسی خبری.',
   },

@@ -25,6 +25,7 @@ Next 16 differs from older versions. Before touching Next APIs, read the matchin
 src/
   app/
     (frontend)/            Public site: layout.tsx, page.tsx (the whole site), globals.css, fonts/
+      share-card.png/      Generated social share image (name + role), used when `seo.image` is empty
       next/seed/route.ts   POST endpoint behind the admin "seed" button (authenticated users only)
     (payload)/             Payload admin + API routes (generated; do not edit by hand except custom.scss)
   payload.config.ts        Collections, globals, DB, storage, i18n (admin UI is Persian)
