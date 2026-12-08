@@ -11,7 +11,11 @@ const RULE = { width: 72, height: 6 }
 // The colours of `--bg`, `--ink-2`, `--accent` and `--text` in `globals.css`.
 const COLORS = { background: '#0b0f16', name: '#f2f4f8', rule: '#7d97ff', role: '#a9b1bd' }
 
-const FONT_FILE = path.join(process.cwd(), 'src/app/(frontend)/fonts/dana-variable.woff2')
+// A TTF copy of the site font: next to system fonts, as on Vercel, Pango skips the WOFF2 one.
+// The family is the name stored in the file, not the CSS one.
+// macOS ignores the file by default; preview locally with `PANGOCAIRO_BACKEND=fontconfig`.
+const FONT_FILE = path.join(process.cwd(), 'src/app/(frontend)/share-card.png/dana-variable.ttf')
+const FONT_FAMILY = 'DanaVF'
 
 const escapeMarkup = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -21,7 +25,7 @@ const renderLine = async (text: string, size: number, weight: number, color: str
   const { data, info } = await sharp({
     text: {
       text: `<span foreground="${color}" weight="${weight}">${escapeMarkup(text)}</span>`,
-      font: `Dana ${size}`,
+      font: `${FONT_FAMILY} ${size}`,
       fontfile: FONT_FILE,
       width: TEXT_WIDTH,
       align: 'centre',
